@@ -1,0 +1,179 @@
+/* ==========================================================================
+   Portfolio – Matilda Johansson
+   Figma: PORTFOLIO → Design version1 → Desktop - 12
+   ========================================================================== */
+
+
+/* --------------------------------------------------------------------------
+   1. Typsnitt
+   Satoshi (Fontshare). Filen läggs i assets/fonts/.
+   -------------------------------------------------------------------------- */
+
+@font-face {
+  font-family: "Satoshi";
+  src: url("../assets/fonts/Satoshi-Variable.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+
+/* --------------------------------------------------------------------------
+   2. Variabler (design tokens från Figma)
+   -------------------------------------------------------------------------- */
+
+:root {
+  /* Färger – Figma: text/primary, text/secondary */
+  --color-text: #000000;
+  --color-text-secondary: #484848;
+  --color-bg: #ffffff;
+
+  /* Typsnitt */
+  --font-base: "Satoshi", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* Textstorlekar – rem så att webbläsarens textinställning respekteras (1rem = 16px) */
+  --fs-link: 1rem;        /* 16px – Figma: Link */
+  --fs-link-lg: 4rem;     /* 64px – Figma: Link-L (mobilmeny) */
+  --fs-footer: 1.25rem;   /* 20px – Figma: footer */
+
+  /* Grid – Figma: grid/margin, grid/gap, grid/columns */
+  --grid-margin: 48px;
+  --grid-gap: 16px;
+  --grid-columns: 12;
+
+  /* Avstånd */
+  --section-gap: 32px;    /* mellan meny, bildrad och footer */
+  --nav-gap: 20px;        /* mellan menylänkarna */
+  --gallery-gap: 13px;    /* mellan bilderna i raden */
+}
+
+
+/* --------------------------------------------------------------------------
+   3. Reset
+   -------------------------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+ul[role="list"] {
+  list-style: none;
+  padding: 0;
+}
+
+button {
+  font: inherit;
+}
+
+
+/* --------------------------------------------------------------------------
+   4. Bas
+   -------------------------------------------------------------------------- */
+
+body {
+  font-family: var(--font-base);
+  font-weight: 400;
+  line-height: normal;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+
+  /* Figma: Desktop - 12 är en vertikal auto layout med 32px mellanrum */
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-gap);
+}
+
+/* Tydlig fokusmarkering för tangentbord (syns inte vid musklick) */
+:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 4px;
+}
+
+
+/* --------------------------------------------------------------------------
+   5. Meny
+   Figma: Navigation (Breakpoint=Desktop) – 48px padding runt om,
+   loggan till vänster och länkarna till höger, vertikalt centrerade.
+   -------------------------------------------------------------------------- */
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--grid-margin);
+}
+
+.site-logo {
+  display: block;
+  flex-shrink: 0;
+}
+
+.site-logo img {
+  width: 88px;
+  height: 80px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--nav-gap);
+}
+
+.nav-link {
+  display: flex;
+  justify-content: center;
+  font-size: var(--fs-link);
+  line-height: 1;
+  color: var(--color-text);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* Länkarna har fasta bredder i Figma, med texten centrerad i varje ruta */
+.nav-link--cases   { width: 48px; }
+.nav-link--about   { width: 57px; }
+.nav-link--contact { width: 76px; }
+
+/* Figma: Link, State=Hover – byter direkt till sekundär textfärg */
+.nav-link:hover {
+  color: var(--color-text-secondary);
+}
+
+
+/* --------------------------------------------------------------------------
+   6. Bildraden (steg 3)
+   -------------------------------------------------------------------------- */
+
+
+/* --------------------------------------------------------------------------
+   7. Footer (steg 4)
+   -------------------------------------------------------------------------- */
+
+
+/* --------------------------------------------------------------------------
+   8. Brytpunkter (steg 5)
+   -------------------------------------------------------------------------- */

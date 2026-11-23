@@ -1,0 +1,11 @@
+# Samma radslut (LF) på alla datorer
+* text=auto eol=lf
+
+# Binära filer
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.avif binary
+*.woff binary
+*.woff2 binary
