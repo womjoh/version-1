@@ -1,16 +1,16 @@
 /* ==========================================================================
    Portfolio – Matilda Johansson
-   Figma: PORTFOLIO → START (nod 257:7023)
-   Mobilmenyn: Navigation/Mobile/True (143:1185). Footern: Desktop - 13.
+   Figma: PORTFOLIO → slutlig desktopversion (sektion 333:12022)
+   Sidor: Start (333:12031), About (333:12052), Playground (333:12024).
+   Mobilmenyn: Navigation/Mobile/True (143:1185). Mobilen designas senare.
    ========================================================================== */
 
 
 /* --------------------------------------------------------------------------
    1. Typsnitt
-   DM Sans (Google Fonts, OFL): rubriker, introtext och brödtext.
-   Ersätter Satoshi tills vidare – för att byta tillbaka räcker det att lägga
-   in en @font-face för Satoshi och ändra --font-base nedan.
-   Onest (Google Fonts, OFL), Regular och Medium: meny, kategorier och bildtexter, som i Figma.
+   DM Sans (Google Fonts, OFL) överallt. Ersätter Satoshi tills vidare –
+   för att byta tillbaka räcker det att lägga in en @font-face för Satoshi
+   och ändra --font-base nedan.
    -------------------------------------------------------------------------- */
 
 @font-face {
@@ -31,42 +31,6 @@
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
-@font-face {
-  font-family: "Onest";
-  src: url("../assets/fonts/onest-latin-400-normal.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-@font-face {
-  font-family: "Onest";
-  src: url("../assets/fonts/onest-latin-ext-400-normal.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-
-@font-face {
-  font-family: "Onest";
-  src: url("../assets/fonts/onest-latin-500-normal.woff2") format("woff2");
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-@font-face {
-  font-family: "Onest";
-  src: url("../assets/fonts/onest-latin-ext-500-normal.woff2") format("woff2");
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-
 
 /* --------------------------------------------------------------------------
    2. Variabler (design tokens från Figma)
@@ -77,43 +41,45 @@
   --color-text: #000000;               /* text/primary */
   --color-text-secondary: #484848;     /* text/secondary */
   --color-bg: #ffffff;                 /* background/primary */
-  --color-on-dark: #ffffff;            /* rubriker på mörk bakgrund */
-  --color-on-dark-secondary: #cfcfcf;  /* background/secondary – text på mörk bakgrund */
-  --color-dark-bg: #1f1f1f;            /* case-sektionen Volvo C40 */
-  --color-intro-bg: #b7c1d9;           /* introsektionen */
-  --color-menu-bg: #c2d3ff;            /* öppna mobilmenyn */
+  --color-on-image-secondary: #cfcfcf; /* kategorin i textrutan på karusellbilderna */
+  --color-line: #989898;               /* linjerna runt Spår-sektionen */
+  --color-placeholder: #d9d9d9;        /* tomma bildrutor */
+  --color-footer-bg: #abb5cb;          /* footern */
+  --color-menu-bg: #b4bed6;            /* öppna mobilmenyn (Figma: Navigation/Mobile/True) */
 
   /* Typsnitt */
   --font-base: "DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-label: "Onest", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
   /* Textstorlekar – rem så att webbläsarens textinställning respekteras (1rem = 16px) */
-  --fs-link: 1rem;        /* 16px – Figma: Link (Onest, radhöjd 20, 2 % spärrning) */
-  --fs-caption-title: 1rem;       /* 16px – bildtext, projektnamn */
-  --fs-caption-category: 0.75rem; /* 12px – bildtext, kategori */
-  --fs-link-lg: 4rem;     /* 64px – Figma: Link-L (mobilmeny) */
-  --fs-heading: 4rem;     /* 64px – Figma: text/heading */
-  --fs-intro: 3.25rem;    /* 52px – introtexten */
-  --fs-body: 1rem;        /* 16px – Figma: text/body */
-  --fs-footer: 1.25rem;   /* 20px – footern (Desktop - 13) */
+  --fs-body: 1rem;        /* 16px – brödtext, länkar, kategorier */
+  --fs-title: 1.25rem;    /* 20px – projektnamn och rubriker i listor */
+  --fs-lead: 2rem;        /* 32px – introtexten på About */
+  --fs-heading: 4rem;     /* 64px – Spår */
+  --fs-link-lg: 4rem;     /* 64px – länkarna i mobilmenyn */
+  --lh-title: 1.35;       /* 27px på 20px – Figmas "auto" för Satoshi */
+  --lh-body: 1.375;       /* 22px på 16px – Figmas 140 %, avrundat som i Figma */
 
-  /* Grid – Figma: grid/margin, grid/gap, grid/columns */
+  /* Grid – 12 kolumner med 16px mellanrum och 48px marginal */
   --grid-margin: 48px;
   --grid-gap: 16px;
-  --grid-columns: 12;
-
-  --content-max: 1344px;  /* innehållets maxbredd: 1440px minus 2 × 48px marginal */
+  --content-max: 1344px;  /* 1440px minus 2 × 48px marginal */
   /* Sidomarginal: 48px upp till 1440px skärm, sedan växer den så att innehållet
      ligger centrerat och ser ut exakt som i Figma (bakgrunder går kant i kant) */
   --page-inline: max(var(--grid-margin), (100% - var(--content-max)) / 2);
 
-  /* Avstånd */
-  --page-gap: 62px;       /* mellan sektionerna – Figma: START, vertikal auto layout */
+  /* Spår-sektionen och projektkorten har 144px marginal i Figma */
+  --wide-margin: 144px;
+  --wide-max: 1152px;     /* 1440px minus 2 × 144px */
+  --wide-inline: max(var(--wide-margin), (100% - var(--wide-max)) / 2);
+
+  /* Avstånd mellan menyn, sektionerna och footern – olika per sida (se 4. Bas) */
+  --gap-top: 78px;        /* menyn → första sektionen */
+  --page-gap: 78px;       /* mellan sektionerna */
+  --gap-bottom: 78px;     /* sista sektionen → footern */
+
   --nav-gap: 28px;        /* mellan menylänkarna */
-  --social-gap: 16px;     /* mellan ikonerna för Instagram och LinkedIn */
   --carousel-scale: 1;    /* skala för karusellen, 1 = Figmas storlekar */
   --parallax-room: 24px;  /* hur långt bilden kan glida åt varje håll i sin ram */
-  --hover-zoom: 1.05;     /* hur mycket bilden förstoras i sin ram vid hover */
 }
 
 
@@ -150,7 +116,8 @@ video {
   height: auto;
 }
 
-ul[role="list"] {
+/* :where() ger noll specificitet, så att klasserna nedan kan sätta padding */
+:where(ul[role="list"]) {
   list-style: none;
   padding: 0;
 }
@@ -159,28 +126,48 @@ button {
   font: inherit;
 }
 
+/* Mjuk scroll när en länk leder vidare på samma sida */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 
 /* --------------------------------------------------------------------------
    4. Bas
+   Varje sida är en lodrät auto layout i Figma:
+   Start 78px mellan allt, About 40px, Playground 48px under menyn och
+   36px ovanför footern.
    -------------------------------------------------------------------------- */
 
 body {
+  display: flex;
+  flex-direction: column;
   font-family: var(--font-base);
   font-weight: 400;
   line-height: normal;
   color: var(--color-text);
   background-color: var(--color-bg);
+}
 
-  /* Figma: START är en vertikal auto layout med 44px mellanrum */
-  display: flex;
-  flex-direction: column;
-  gap: var(--page-gap);
+.page-about {
+  --gap-top: 40px;
+  --page-gap: 40px;
+  --gap-bottom: 40px;
+}
+
+.page-playground {
+  --gap-top: 48px;
+  --gap-bottom: 0px;      /* gridet har själv 36px luft nertill */
 }
 
 main {
   display: flex;
   flex-direction: column;
   gap: var(--page-gap);
+  margin-top: var(--gap-top);
+  margin-bottom: var(--gap-bottom);
 }
 
 /* Tydlig fokusmarkering för tangentbord (syns inte vid musklick) */
@@ -202,19 +189,29 @@ main {
   border: 0;
 }
 
+/* 12 kolumner som i Figma, används av flera sektioner */
+.grid-12 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--grid-gap);
+}
+
 
 /* --------------------------------------------------------------------------
    5. Meny
-   Figma: Navigation (Breakpoint=Desktop) – 28px upptill, 8px nertill,
-   48px i sidled. Loggan till vänster, fyra länkar i mitten och Contact
-   till höger, fördelade med lika stort avstånd (space-between).
+   Figma: Navigation – 18px upptill, 48px i sidled, 90px hög. Loggan till
+   vänster, Cases/Playground/About i mitten och Contact till höger, med
+   lika stort avstånd emellan (space-between). Länkarna har 16px luft
+   nertill, så att de ligger lite ovanför loggans mitt.
    -------------------------------------------------------------------------- */
 
 .site-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 28px var(--page-inline) 8px;
+  gap: 16px;
+  padding: 18px var(--page-inline) 0;
+  background-color: var(--color-bg);
 }
 
 .site-logo {
@@ -229,44 +226,49 @@ main {
 
 .nav-links {
   display: flex;
-  align-items: flex-start;
   gap: var(--nav-gap);
+  padding-bottom: 16px;
 }
 
+/* Figma: Link, Size=S – 16/20, 2 % spärrning, grå. Bold (Figma: Medium), DM Sans här.
+   Hover och Active: svart och understruken. Active är sidan man är på (aria-current). */
 .nav-link {
   display: block;
-  font-family: var(--font-label);
-  font-weight: 400;                 /* Figma: Onest Regular */
-  font-size: var(--fs-link);
+  font-size: var(--fs-body);
+  font-weight: 700;
   line-height: 1.25;      /* 20px */
   letter-spacing: 0.02em; /* 0,32px */
-  text-transform: uppercase;
   color: var(--color-text-secondary);
   text-decoration: none;
   white-space: nowrap;
 }
 
 .nav-contact {
-  font-weight: 500;                 /* Figma: Contact är Onest Medium */
+  padding-bottom: 16px;
 }
 
-.nav-link:hover {
+.nav-link:hover,
+.nav-link[aria-current="page"] {
   color: var(--color-text);
+  text-decoration: underline;
+  text-decoration-skip-ink: auto;
 }
 
 
 /* --------------------------------------------------------------------------
    6. Karusellen
-   Figma: Frame 26 – bilderna står kant i kant (1px överlapp) och är
-   vertikalt centrerade: stående 320 × 400, liggande 450 × 300.
-   Raden är centrerad som i Figma och loopar åt båda hållen (js/main.js).
+   Figma: Carusel/heros – bilderna står kant i kant (1px överlapp) och är
+   vertikalt centrerade: stående 320 × 400, liggande 450 × 300. 20px luft
+   upptill och 80px nertill. Raden loopar åt båda hållen (js/main.js).
    Bilden är lite bredare än sin ram och glider i sidled när man scrollar
-   (parallax, js/main.js). Vid hover zoomar bilden in lite och bildtexten visas.
+   (parallax, js/main.js).
+   Vid hover blir bilden stora pixlar (js/pixel-hover.js) och textrutan
+   (Figma: text/card) visas mitt på bilden. Hela bilden är en länk.
    -------------------------------------------------------------------------- */
 
 .carousel {
   position: relative;
-  padding: 20px 0 100px;
+  padding: 20px 0 80px;
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scrollbar-width: none;            /* Firefox */
@@ -296,33 +298,39 @@ main {
 
 .carousel-item {
   flex: 0 0 auto;
-  margin-right: -1px;               /* Figma: -1px mellanrum */
+  margin-right: -1px;               /* Figma: −1px mellanrum */
 }
 
-.carousel-item--portrait  { --h: 400px; }
-.carousel-item--landscape { --h: 300px; }
+/* --label-min: textrutans minsta bredd, som i Figma (160 av 320, 163,6 av 450) */
+.carousel-item--portrait  { --h: 400px; --label-min: 50%; }
+.carousel-item--landscape { --h: 300px; --label-min: 36.356%; }
 
-.carousel-card {
-  position: relative;
-  margin: 0;
+.carousel-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  -webkit-user-drag: none;
+}
+
+.carousel-link:focus-visible {
+  outline: none;
+}
+
+.carousel-link:focus-visible .carousel-frame {
+  outline: 2px solid var(--color-text);
+  outline-offset: 3px;
 }
 
 /* Ramen har Figmas mått. Bredden kommer från --w på varje bild i HTML. */
 .carousel-frame {
+  position: relative;
   width: calc(var(--w) * var(--carousel-scale));
   height: calc(var(--h) * var(--carousel-scale));
   overflow: hidden;
   border-radius: 2px;
 }
 
-/* Huvudbilden har inga rundade hörn i Figma */
-.carousel-item--hero .carousel-frame {
-  border-radius: 0;
-}
-
-/* Bilden sticker ut --parallax-room på varje sida och flyttas med --parallax-x.
-   translate (parallax) och scale (hover-zoom) är separata egenskaper, så att
-   zoomen kan glida mjukt utan att parallaxen blir efterhängsen. */
+/* Bilden sticker ut --parallax-room på varje sida och flyttas med --parallax-x */
 .carousel-frame img {
   width: calc(100% + 2 * var(--parallax-room));
   max-width: none;
@@ -330,302 +338,604 @@ main {
   margin-left: calc(-1 * var(--parallax-room));
   object-fit: cover;
   translate: var(--parallax-x, 0px) 0;
-  scale: 1;
-  transition: scale 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: translate, scale;
+  will-change: translate;
   -webkit-user-drag: none;
 }
 
-/* Bildtext – Figma: Frame 50. Ligger under bilden och tar ingen plats i layouten. */
-.carousel-caption {
+/* Pixlarna ritas i en canvas ovanpå bilden (js/pixel-hover.js) */
+.carousel-pixels {
   position: absolute;
-  top: 100%;
-  left: 0;
-  right: 0;
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 8px;
-  font-family: var(--font-label);
-  font-weight: 400;
-  white-space: nowrap;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   opacity: 0;
-  transform: translateY(-4px);
-  transition: opacity 0.25s ease, transform 0.25s ease;
+  pointer-events: none;
+  image-rendering: pixelated;
+}
+
+.carousel-pixels.is-visible {
+  opacity: 1;
+}
+
+/* Textrutan – Figma: text/card. Mitt på bilden, 8px luft, svart 15 % med
+   oskärpa bakom (background blur). Namn och pil överst, kategori under.
+   Rutan är minst lika bred som i Figma och växer om namnet är längre.
+   Med mus får rutan en storlek i hela pixelblock (js/pixel-hover.js),
+   så att kanterna följer pixlarna. Den tonar fram utan att flytta sig. */
+.carousel-label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: var(--label-min);
+  padding: 8px;
+  color: var(--color-bg);
+  white-space: nowrap;
+  background-color: rgba(0, 0, 0, 0.15);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+  opacity: 0;
+  translate: -50% -50%;
+  transition: opacity 0.25s ease;
   pointer-events: none;
 }
 
-.carousel-caption-title {
-  font-size: var(--fs-caption-title);
-  line-height: normal;
-  color: var(--color-text);
+.carousel-label-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 42.46px;              /* Figma: Frame 67 */
 }
 
-.carousel-caption-category {
-  font-size: var(--fs-caption-category);
-  line-height: 1.4;
+.carousel-label-name {
+  font-size: var(--fs-title);
+  font-weight: 700;
+  line-height: var(--lh-title);
+}
+
+/* Pilen: 16 × 16 px med 2 px linje */
+.carousel-label-arrow {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  transition: translate 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Figma: Caption Heading – Regular 16px, radhöjd 120 %, 2 % spärrning, versaler */
+.carousel-label-category {
+  font-size: var(--fs-body);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
-  color: var(--color-text-secondary);
+  color: var(--color-on-image-secondary);
 }
 
-/* Med mus: bilden zoomar in lite i sin ram och bildtexten syns när man hovrar.
-   På touchskärmar (ingen hover): bildtexten syns alltid, ingen zoom. */
+/* Med mus: textrutan visas när bilden har börjat bli pixlar.
+   Med tangentbord: när länken har fokus. */
 @media (hover: hover) {
-  .carousel-item:hover .carousel-caption {
+  .carousel-link:hover .carousel-label {
     opacity: 1;
-    transform: none;
+    transition-delay: 0.12s;
   }
 
-  .carousel-item:hover .carousel-frame img {
-    scale: var(--hover-zoom);
+  .carousel-link:hover .carousel-label-arrow {
+    translate: 2px -2px;
   }
 }
 
+.carousel-link:focus-visible .carousel-label {
+  opacity: 1;
+}
+
+/* Touchskärmar (ingen hover): inga pixlar och ingen textruta, som i
+   mobildesignen. Hela bilden är fortfarande en länk. */
 @media (hover: none) {
-  .carousel-caption {
-    opacity: 1;
-    transform: none;
+  .carousel-label {
+    display: none;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .carousel-caption,
-  .carousel-frame img {
+  .carousel-label,
+  .carousel-label-arrow {
     transition: none;
-  }
-
-  .carousel-item:hover .carousel-frame img {
-    scale: 1;
   }
 }
 
 
 /* --------------------------------------------------------------------------
-   7. Intro
-   Figma: Frame 27 – blågrå bakgrund med brus (Noise, monoton, 25 % svart),
-   700px hög, texten centrerad i 52px (DM Sans, Satoshi i Figma).
+   7. Spår
+   Figma: Frame 74 – 12 kolumner, 16px mellanrum, 62px/144px luft och en
+   grå linje över och under (utanför ramen). Raderna: färgrutornas höjd,
+   sedan två rader på 178,67px. Bilden fyller kolumn 8–12 i alla rader.
    -------------------------------------------------------------------------- */
 
-.intro {
+.spotlight {
+  grid-template-rows: auto 178.67px 178.67px;
+  row-gap: var(--grid-gap);
+  padding: 62px var(--wide-inline);
+  box-shadow: 0 -1px 0 var(--color-line), 0 1px 0 var(--color-line);
+}
+
+/* Färgrutorna – Figma: Group 8, 175,5 × 168,1 */
+.spotlight-swatches {
+  grid-column: 1;
+  grid-row: 1;
+  display: grid;
+  grid-template-columns: 87.75px 87.75px;
+  grid-template-rows: 84.05px 84.05px;
+  width: 175.5px;
+}
+
+.swatch--deep  { grid-row: 1 / span 2; background-color: #142226; border-radius: 2px 0 0 2px; }
+.swatch--mint  { background-color: #9ff9ba; border-radius: 0 2px 0 0; }
+.swatch--pale  { background-color: #cffcdc; border-radius: 0 0 2px 0; }
+
+.spotlight-media {
+  grid-column: 8 / span 5;
+  grid-row: 1 / span 3;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Rubriken ligger mot botten av rad 2 */
+.spotlight-heading {
+  grid-column: 3 / span 3;
+  grid-row: 2;
+  align-self: end;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Figma: Title 1 – Medium 64px, radhöjd 120 % */
+.spotlight-title {
+  font-size: var(--fs-heading);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.spotlight-category {
+  font-size: var(--fs-body);
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+/* Pilen: 34,55px högerställd i kolumn 7, 117,35px ner i rad 2
+   (SVG:n har 1,5px kant runt pilen) */
+.spotlight-arrow {
+  grid-column: 7;
+  grid-row: 2;
+  align-self: start;
+  justify-self: end;
+  margin-top: 115.85px;
+  margin-right: -1.95px;
+  color: var(--color-text);
+}
+
+.spotlight-arrow:hover {
+  color: var(--color-text-secondary);
+}
+
+.spotlight-arrow-mobile {
+  display: none;
+}
+
+/* Texten är 365px bred och ligger mot botten av rad 3 */
+.spotlight-text {
+  grid-column: 3 / span 5;
+  grid-row: 3;
+  align-self: end;
+  max-width: 365px;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--color-text-secondary);
+}
+
+
+/* --------------------------------------------------------------------------
+   8. Alla projekt
+   Figma: cards/allpojects – 12 kolumner med 40px mellanrum i sidled och
+   28px i höjdled, 144px marginal. Varje kort är 3 kolumner brett.
+   -------------------------------------------------------------------------- */
+
+/* Rubriken "All Projects" syns bara på mobil (Figma: Frame 85) */
+.projects-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.projects {
+  column-gap: 40px;
+  row-gap: 28px;
+  padding: 0 var(--wide-inline);
+}
+
+.project-card {
+  grid-column: span 3;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-bottom: 16px;
+}
+
+/* Korten med ett riktigt projekt är länkar */
+.project-card-link {
+  display: flex;
+  flex-direction: column;
+  gap: inherit;
+  color: inherit;
+  text-decoration: none;
+}
+
+.project-card-link:hover .project-card-title {
+  text-decoration: underline;
+}
+
+.project-card-media {
+  display: block;
+  width: 100%;
+  aspect-ratio: 258 / 322.75;
+  object-fit: cover;
+  border-radius: 2px;
+  background-color: var(--color-placeholder);
+}
+
+.project-card-title {
+  font-size: var(--fs-title);
+  font-weight: 700;
+  line-height: var(--lh-title);
+}
+
+.project-card-category {
+  font-size: var(--fs-body);
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+
+/* --------------------------------------------------------------------------
+   9. About
+   Figma: About (333:12052) – 40px mellan sektionerna.
+   Text (333:12054): 32px i kolumn 5–9. Bilder (333:12055): 271px höga,
+   vattnet i kolumn 2–4 och porträttet i kolumn 5–6.
+   Kompetenser (333:12093): fyra listor i kolumn 5–7 och 8–10, 60px mellan
+   raderna, och Download CV längst ner till höger.
+   -------------------------------------------------------------------------- */
+
+.about-intro {
+  padding: var(--grid-margin) var(--page-inline);
+}
+
+.about-intro-text {
+  grid-column: 5 / span 5;
+  font-size: var(--fs-lead);
+  font-weight: 500;
+  line-height: 1.1875;      /* 38px – Figmas 120 %, avrundat som i Figma */
+}
+
+.about-images {
+  padding: 60px var(--page-inline);
+}
+
+.about-image {
+  width: 100%;
+  height: 271.17px;
+  object-fit: cover;
+}
+
+.about-image--water    { grid-column: 2 / span 3; }
+
+/* Stycket under porträttet finns bara i mobildesignen */
+.about-note {
+  display: none;
+}
+.about-image--portrait { grid-column: 5 / span 2; }
+
+.about-skills {
+  row-gap: 60px;
+  padding: var(--grid-margin) var(--page-inline);
+}
+
+.skill-group {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-bottom: 8px;
+}
+
+.skill-group--employers { grid-column: 5 / span 3; grid-row: 1; }
+.skill-group--skills    { grid-column: 8 / span 3; grid-row: 1; }
+.skill-group--tools     { grid-column: 5 / span 3; grid-row: 2; }
+.skill-group--education { grid-column: 8 / span 3; grid-row: 2; }
+
+.skill-group-title {
+  font-size: var(--fs-title);
+  font-weight: 700;
+  line-height: var(--lh-title);
+}
+
+.skill-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  white-space: nowrap;      /* som i Figma, där raderna aldrig bryts */
+}
+
+/* Figma: 16/20 Bold, högerställd längst ner i kolumn 11–12 */
+.cv-link {
+  grid-column: 11 / span 2;
+  grid-row: 2;
+  align-self: end;
+  justify-self: end;
+  font-size: var(--fs-body);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.02em;
+  color: var(--color-text);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.cv-link:hover {
+  color: var(--color-text-secondary);
+}
+
+
+/* --------------------------------------------------------------------------
+   10. Playground
+   Figma: Playground/grid (333:12028) – 22 kolumner med 2px mellanrum och
+   48px marginal. Varje bild är 2 kolumner bred (4:5), sex bilder per rad
+   med tre tomma kolumner emellan, och 141,62px mellan raderna.
+   Gridet har 36px luft ner till footern.
+   -------------------------------------------------------------------------- */
+
+.playground-grid {
+  display: grid;
+  grid-template-columns: repeat(22, minmax(0, 1fr));
+  column-gap: 2px;
+  row-gap: 141.62px;
+  padding: 0 var(--page-inline) 36px;
+}
+
+.pg-card {
+  grid-column-end: span 2;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+/* Sex platser per rad: kolumn 1, 5, 9, 13, 17 och 21 */
+.pg-card:nth-child(6n + 1) { grid-column-start: 1; }
+.pg-card:nth-child(6n + 2) { grid-column-start: 5; }
+.pg-card:nth-child(6n + 3) { grid-column-start: 9; }
+.pg-card:nth-child(6n + 4) { grid-column-start: 13; }
+.pg-card:nth-child(6n + 5) { grid-column-start: 17; }
+.pg-card:nth-child(6n + 6) { grid-column-start: 21; }
+
+.pg-card img,
+.pg-card video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Tomma rutor i Figma: två helt tomma och en grå */
+.pg-card--empty { border-radius: 0; }
+.pg-card--grey  { background-color: var(--color-placeholder); }
+
+/* Med mus: bilden eller filmen växer till 120 % när man hovrar och lägger
+   sig över allt runt omkring */
+.pg-card--media {
+  position: relative;
+}
+
+@media (hover: hover) {
+  .pg-card--media {
+    transition: scale 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .pg-card--media:hover {
+    z-index: 1;
+    scale: 1.2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pg-card--media {
+    transition: none;
+  }
+}
+
+
+/* --------------------------------------------------------------------------
+   11. Projektsida – Volvo EX60
+   Figma: Project (mobil, 333:11716): film överst, rubrik, en rad med bilder
+   som scrollas i sidled, citat, text och en bild som går ut till kanten.
+   Inga mellanrum mellan menyn, sidan och footern, och en grå linje under.
+   Desktop är tillfällig tills den är designad: samma ordning i större skala.
+   -------------------------------------------------------------------------- */
+
+.page-project {
+  --gap-top: 0px;
+  --page-gap: 0px;
+  --gap-bottom: 0px;
+}
+
+.project {
+  box-shadow: 0 1px 0 var(--color-line);
+}
+
+.project-hero {
+  width: 100%;
+  height: clamp(420px, 70vh, 760px);
+  object-fit: cover;
+  background-color: #1a1a1a;
+}
+
+.project-body {
+  row-gap: 40px;
+  padding: 62px var(--page-inline) 96px;
+}
+
+.project-heading {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Figma: Title 1 på desktop (64px Medium), Title 2 på mobil */
+.project-title {
+  font-size: var(--fs-heading);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+/* Figma: Caption Heading */
+.project-category {
+  font-size: var(--fs-body);
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+/* Bilderna scrollas i sidled och går ut till skärmens högra kant */
+.project-slider {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 8px;
+  margin-right: calc(-1 * var(--page-inline));
+  padding-right: var(--page-inline);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-left: 0;
+  scrollbar-width: none;
+}
+
+.project-slider::-webkit-scrollbar {
+  display: none;
+}
+
+.project-slide {
+  flex: none;
+  width: 416px;
+  aspect-ratio: 299.2 / 374;
+  overflow: hidden;
+  border-radius: 2px;
+  scroll-snap-align: start;
+  background-color: var(--color-placeholder);
+}
+
+.project-slide video,
+.project-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.project-quote {
+  grid-column: 1 / span 7;
+  margin: 0;
+}
+
+.project-quote p {
+  font-size: var(--fs-lead);
+  line-height: 1.3;
+}
+
+.project-quote cite {
+  font-style: normal;
+}
+
+.project-text {
+  grid-column: 1 / span 4;
+  align-self: start;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+}
+
+.project-image {
+  grid-column: 6 / -1;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 343 / 222.82;
+  object-fit: cover;
+}
+
+
+/* --------------------------------------------------------------------------
+   12. Footer
+   Figma: Footer – 12 kolumner, 48px luft, blågrå med brus (Noise, monoton,
+   25 % svart). Loggan överst, namn och mejl under, ikonerna i kolumn 12.
+   -------------------------------------------------------------------------- */
+
+.site-footer {
   position: relative;
   isolation: isolate;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 700px;
-  padding: 100px var(--grid-margin);
-  background-color: var(--color-intro-bg);
+  row-gap: var(--grid-gap);
+  padding: var(--grid-margin) var(--page-inline);
+  background-color: var(--color-footer-bg);
 }
 
 /* Brus som i Figma, ritat med ett SVG-filter */
-.intro::before {
+.site-footer::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
   pointer-events: none;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1.2 0 0 0 0.75'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  opacity: 0.17;                    /* avstämt mot Figma: samma ljushet och kornighet */
+  opacity: 0.17;
 }
 
-.intro-text {
-  max-width: 848.658px;
-  font-size: var(--fs-intro);
-  line-height: 1.2;
-  letter-spacing: 0;                /* Figma: −2 % för Satoshi. DM Sans är redan tät i stora storlekar. */
-  text-align: center;
+.footer-logo {
+  grid-column: 1 / span 3;
+  grid-row: 1;
+  width: fit-content;
 }
 
-
-/* --------------------------------------------------------------------------
-   8. Case-sektioner
-   Figma: Frame 35 (SPÅR) och Frame 36 (Volvo C40) – 12 kolumner och
-   6 rader med 16px mellanrum. Bildernas proportioner bestämmer höjden.
-   -------------------------------------------------------------------------- */
-
-/* På skärmar bredare än 1440px växer marginalen (--page-inline) i stället för
-   gridet, så att innehållet ser ut exakt som i Figma och hamnar i mitten. */
-.case {
-  display: grid;
-  grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
-  grid-template-rows: repeat(6, 1fr);
-  gap: var(--grid-gap);
-  padding: 36px var(--page-inline);
+.footer-logo img {
+  width: 78.765px;
+  height: 72px;
 }
 
-.case-media {
-  width: 100%;
-  height: auto;
-  object-fit: cover;
-  border-radius: 2px;
-}
-
-.case-heading {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  align-self: end;
-  width: 120.68%;           /* 391px vid 1440 – Figmas bredd, i proportion till 3 kolumner (324px) */
-}
-
-.case-title {
-  font-size: var(--fs-heading);
-  font-weight: 500;
-  line-height: 1.2;
-}
-
-.case-category {
-  font-family: var(--font-label);
-  font-weight: 500;
-  font-size: var(--fs-link);
-  line-height: 1.25;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  color: var(--color-text-secondary);
-}
-
-.case-text {
-  align-self: end;
+.footer-contact {
+  grid-column: 1 / span 3;
+  grid-row: 2;
+  padding-bottom: 8px;
   font-size: var(--fs-body);
-  line-height: 1.4;
-  color: var(--color-text-secondary);
+  line-height: var(--lh-body);
 }
 
-/* Pilen: 38px ikon högerställd i sin kolumn, 6,5px från radens topp */
-.case-arrow {
-  align-self: start;
-  justify-self: end;
-  margin-top: 6.5px;
-  margin-right: -1.95px;
-  color: var(--color-text);
-}
-
-.case-arrow:hover {
-  color: var(--color-text-secondary);
-}
-
-/* SPÅR – Figma: Frame 37. Förenklat grid med tre rader:
-   två rader lika höga som de kvadratiska småbilderna, och resten. */
-.case--spar {
-  grid-template-rows: auto auto minmax(0, 1fr);
-}
-
-.case--spar .case-media--hero {
-  grid-column: 8 / span 5;
-  grid-row: 1 / span 3;
-  aspect-ratio: 551 / 673;
-  border-radius: 0;
-}
-
-.case--spar .case-media--detail-1,
-.case--spar .case-media--detail-2 {
-  grid-column: 1 / span 2;
-  aspect-ratio: 1;
-  border-radius: 0;
-}
-
-.case--spar .case-media--detail-1 { grid-row: 1; }
-.case--spar .case-media--detail-2 { grid-row: 2; }
-
-/* Rubriken ligger mot botten av rad 2, i linje med den nedre småbilden */
-.case--spar .case-heading {
-  grid-column: 4 / span 3;
-  grid-row: 2;
-  width: 100%;              /* Figma: tre kolumner (324px vid 1440) */
-}
-
-/* Pilen: Figma placerar den 117px ner i rad 2, i höjd med rubriken */
-.case--spar .case-arrow {
-  grid-column: 7;
-  grid-row: 2;
-  margin-top: 115.85px;
-}
-
-.case--spar .case-text {
-  grid-column: 4 / span 3;
-  grid-row: 3;
-  width: 112.65%;           /* 365px vid 1440 */
-}
-
-/* Volvo C40 – mörk */
-.case--dark {
-  padding-top: 72px;
-  padding-bottom: 72px;
-  color: var(--color-on-dark);
-  background-color: var(--color-dark-bg);
-  box-shadow: inset 0 -1px 0 #000000;   /* Figma: 1px svart linje nertill */
-}
-
-.case--dark .case-category,
-.case--dark .case-text {
-  color: var(--color-on-dark-secondary);
-}
-
-.case--dark .case-arrow {
-  color: var(--color-on-dark);
-}
-
-.case--dark .case-arrow:hover {
-  color: var(--color-on-dark-secondary);
-}
-
-.case--volvo .case-media--video {
-  grid-column: 1 / span 6;
-  grid-row: 1 / span 6;
-  aspect-ratio: 664 / 705;
-  background-color: var(--color-bg);
-}
-
-.case--volvo .case-media--small-1,
-.case--volvo .case-media--small-2 {
-  grid-row: 1 / span 2;
-  aspect-ratio: 210.667 / 224.333;
-}
-
-.case--volvo .case-media--small-1 { grid-column: 9 / span 2; }
-.case--volvo .case-media--small-2 { grid-column: 11 / span 2; }
-
-.case--volvo .case-arrow {
+.footer-social {
   grid-column: 12;
-  grid-row: 3;
-}
-
-.case--volvo .case-heading {
-  grid-column: 9 / span 3;
-  grid-row: 4;
-}
-
-.case--volvo .case-text {
-  grid-column: 9 / span 3;
-  grid-row: 5 / span 2;
-  width: 120.68%;           /* 391px vid 1440 */
-}
-
-
-/* --------------------------------------------------------------------------
-   9. Footer
-   Från Desktop - 13 – 48px padding, namnet till vänster (20px, radhöjd 24px)
-   och sociala ikoner till höger.
-   -------------------------------------------------------------------------- */
-
-.site-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--grid-gap);
-  padding: var(--grid-margin) var(--page-inline);
-}
-
-.footer-name {
-  font-size: var(--fs-footer);
-  line-height: 1.2;
+  grid-row: 2;
+  align-self: end;
+  width: max-content;      /* ikonerna krymper aldrig, även om kolumnen är smal */
+  gap: 32px;
 }
 
 .social-links {
   display: flex;
   align-items: center;
-  gap: var(--social-gap);
 }
 
 /* Ikonerna är 24px. Klickytan är 40px (padding + negativ marginal)
@@ -647,15 +957,16 @@ main {
 
 
 /* --------------------------------------------------------------------------
-   10. Mobilmeny
-   Figma: Navigation, Breakpoint=Mobile (stängd: logga + hamburgare) och
-   Navigation/Mobile/True, 143:1185 (öppen: ljusblå, logga och kryss överst,
-   100px luft, länkar på 40px med 20px mellanrum, ikoner centrerade längst ner).
-   Visas bara under 768px. Länkarna uppdateras när mobilen är designad.
+   13. Mobilmeny
+   Figma: Navigation (mobil, 67px hög: logga + hamburgare, 16px runt om) och
+   Navigation/Mobile/True (333:11820, öppen): blågrå, 16px luft, loggan
+   (28,7 × 25) och ett streck som stänger överst, 76px luft, länkar i 40px
+   Bold med 20px mellanrum och ikonerna centrerade längst ner.
+   Visas bara under 768px.
    -------------------------------------------------------------------------- */
 
-/* Större klickyta (48 × 44px) som inte syns. Högersidan går bara ut
-   till marginalen, så att sidan inte blir bredare än skärmen. */
+/* Hamburgaren: 24 × 12. Klickytan är 48 × 44px och syns inte. Högersidan
+   går bara ut 8px, så att sidan inte blir bredare än skärmen. */
 .menu-toggle {
   display: none;
   padding: 16px 8px 16px 16px;
@@ -680,7 +991,7 @@ main {
   max-height: none;
   margin: 0;
   border: 0;
-  padding: var(--grid-margin) var(--grid-margin) 16px;
+  padding: 16px;
   overflow-y: auto;
   color: var(--color-text);
   background-color: var(--color-menu-bg);
@@ -689,14 +1000,14 @@ main {
 .mobile-menu:popover-open {
   display: flex;
   flex-direction: column;
-  gap: 100px;
+  gap: 76px;
 }
 
-/* Toppraden är 16px hög som i Figma. Loggan (35px) får sticka ut nedåt,
-   så att länkarna hamnar 124px från toppen. Loggan ligger på samma plats
-   som i den stängda menyn. */
 .mobile-menu-header {
-  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 25px;
 }
 
 .mobile-menu-logo {
@@ -705,55 +1016,61 @@ main {
 }
 
 .mobile-menu-logo img {
-  width: 40.24px;
-  height: 35px;
+  width: 28.74px;
+  height: 25px;
 }
 
-/* Krysset: Figma Group 8, 28px ruta 4px från toppen och 5px från höger.
-   Klickytan är 44px och växer åt vänster och nedåt. */
+/* Stäng: ett streck, 24px brett. Klickytan är 44px och syns inte. */
 .mobile-menu-close {
-  position: absolute;
-  top: 4px;
-  right: 5.1px;
-  padding: 0 0 15.7px 15.7px;
+  padding: 10px;
+  margin: -10px;
   border: 0;
-  color: var(--color-text-secondary);
+  color: var(--color-text);
   background: none;
   cursor: pointer;
 }
 
 .mobile-menu-close svg {
   display: block;
-  width: 28.28px;
-  height: 28.28px;
+  width: 24px;
+  height: 24px;
 }
 
 .mobile-menu-close:hover {
-  color: var(--color-text);
+  color: var(--color-text-secondary);
 }
 
 .mobile-menu-links {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 16px;
 }
 
+/* Figma: Title 1 i 40px – Medium, radhöjd 120 %, −1 % spärrning */
 .mobile-menu-link {
   display: block;
+  width: fit-content;
   font-size: var(--fs-link-lg);
-  line-height: 1;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
   color: var(--color-text);
   text-decoration: none;
 }
 
-.mobile-menu-link:hover {
-  color: var(--color-text-secondary);
+.mobile-menu-link:hover,
+.mobile-menu-link[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
 }
 
-/* Ikonerna längst ner, centrerade */
+/* Ikonerna längst ner, centrerade, 16px mellanrum och 16px luft */
 .mobile-menu-social {
   justify-content: center;
+  gap: 16px;
   margin-top: auto;
+  padding-block: 16px;
 }
 
 /* Sidan bakom scrollar inte medan menyn är öppen */
@@ -763,21 +1080,24 @@ body:has(.mobile-menu:popover-open) {
 
 
 /* --------------------------------------------------------------------------
-   11. Brytpunkter
-   Desktop följer Figmas 1440px. Under 1200px får rubrik- och textblocken
-   i case-sektionerna fylla sina kolumner i stället för Figmas fasta bredder.
+   14. Brytpunkter
+   Desktop följer Figmas 1440px. Under 1200px krymper Spår- och
+   projektmarginalen till 48px. Under 1024px staplas Spår-sektionen.
    Mobil (under 768px) är en enkel tillfällig version tills mobilen är designad.
    -------------------------------------------------------------------------- */
 
 @media (max-width: 1199px) {
-  .case-heading,
-  .case--spar .case-text,
-  .case--volvo .case-text {
-    width: auto;
+  :root {
+    --wide-margin: var(--grid-margin);
+  }
+
+  .footer-social {
+    grid-column: 9 / -1;
+    justify-self: end;
   }
 }
 
-/* Surfplatta (768–1023px): mindre marginal och tätare meny så att alla länkar får plats */
+/* Surfplatta (768–1023px): mindre marginal och tätare meny */
 @media (min-width: 768px) and (max-width: 1023px) {
   :root {
     --grid-margin: 24px;
@@ -785,53 +1105,70 @@ body:has(.mobile-menu:popover-open) {
   }
 }
 
-/* Under 1200px: case-sektionerna staplas tillfälligt – stor bild (högst 664px bred),
-   två små bilder bredvid varandra, sedan rubrik, pil och text.
-   (.case.case ger högre specificitet än placeringen i 12-kolumnersgridet.) */
-@media (max-width: 1199px) {
-  .case.case {
-    grid-template-columns: repeat(2, minmax(0, 324px));   /* högst 664px brett, som Figmas största bild */
+/* Under 1024px: Spår staplas – bild och färgrutor bredvid varandra,
+   sedan rubrik, pil och text. Projektkorten får 24px mellanrum. */
+@media (max-width: 1023px) {
+  .spotlight {
     grid-template-rows: none;
-    padding: 32px var(--grid-margin);
+    row-gap: 24px;
   }
 
-  .case.case > * {
-    grid-column: auto;
-    grid-row: auto;
-    width: auto;
+  .spotlight > * {
     margin: 0;
   }
 
-  .case.case > .case-media--hero,
-  .case.case > .case-media--video,
-  .case.case > .case-heading,
-  .case.case > .case-text {
-    grid-column: 1 / -1;
+  .spotlight-media      { grid-column: 1 / span 8; grid-row: 1; aspect-ratio: 470.67 / 557.44; height: auto; }
+  .spotlight-swatches   { grid-column: 9 / span 4; grid-row: 1; align-self: start; }
+  .spotlight-heading    { grid-column: 1 / span 10; grid-row: 2; }
+  .spotlight-arrow      { grid-column: 11 / span 2; grid-row: 2; align-self: end; }
+  .spotlight-text       { grid-column: 1 / -1; grid-row: 3; }
+
+  .projects {
+    column-gap: 24px;
   }
 
+  .about-intro-text        { grid-column: 1 / span 10; }
+  .about-image--water      { grid-column: 1 / span 7; }
+  .about-image--portrait   { grid-column: 8 / span 5; }
+  .skill-group--employers,
+  .skill-group--tools      { grid-column: 1 / span 6; }
+  .skill-group--skills,
+  .skill-group--education  { grid-column: 7 / span 6; }
+  .cv-link                 { grid-column: 1 / -1; grid-row: 3; justify-self: start; }
+  .skill-list              { white-space: normal; }
 
-  .case.case > .case-arrow {
-    grid-column: 1 / -1;
-    justify-self: end;
-  }
+  .playground-grid         { row-gap: 64px; }
 }
+
+/* ==========================================================================
+   Mobil, under 768px – Figma: sektionen mobile (333:11696), 375px bred.
+   Gridet har 6 kolumner med 8px mellanrum och 16px marginal.
+   ========================================================================== */
 
 @media (max-width: 767px) {
   :root {
-    --grid-margin: 8px;           /* Figma: grid/margin, mobil */
-    --fs-link-lg: 2.5rem;         /* 40px – Figma: Link-L, mobil */
-    --fs-heading: 2.5rem;         /* 40px – Figma: text/heading, mobil */
-    --fs-intro: 1.75rem;          /* tillfälligt, väntar på mobildesign */
-    --page-gap: 32px;
-    --carousel-scale: 0.6;
+    --grid-margin: 16px;
+    --grid-gap: 8px;
+    --fs-link-lg: 2.5rem;         /* 40px – länkarna i mobilmenyn */
+    --gap-top: 28px;              /* Start: 28px mellan allt */
+    --page-gap: 28px;
+    --gap-bottom: 28px;
+    --carousel-scale: 0.65;       /* bara pixelblockens storlek vid hover */
+    --parallax-room: 16px;
   }
 
+  .grid-12 {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    column-gap: var(--grid-gap);
+  }
+
+  /* Meny: 67px hög, loggan 40,2 × 35 och hamburgaren, 16px runt om */
   .site-header {
-    padding: var(--grid-margin);  /* Figma: mobilmenyn har 8px runt om */
+    padding: 16px;
   }
 
   .site-logo img {
-    width: 40.24px;               /* Figma: logo/mobile 40,24 × 35 */
+    width: 40.24px;
     height: 35px;
   }
 
@@ -844,13 +1181,296 @@ body:has(.mobile-menu:popover-open) {
     display: block;
   }
 
+  /* Karusellen – Figma: Carusel/heros/mobile. 60px över, 80px under,
+     stående 260 × 325 och liggande 300 × 200. Raden börjar med bildörren
+     (data-mobile-start i index.html), så att instrumentpanelen och löparen
+     syns först, som i Figma. */
   .carousel {
-    padding: 0;
+    padding: 60px 0 80px;
   }
 
-  .intro {
-    min-height: 0;
-    padding: 64px var(--grid-margin);
+  .carousel .carousel-track {
+    height: 325px;
+  }
+
+  .carousel-item--portrait  { --mw: 260px; --mh: 325px; }
+  .carousel-item--landscape { --mw: 300px; --mh: 200px; }
+
+  .carousel-frame {
+    width: var(--mw);
+    height: var(--mh);
+  }
+
+  /* Spår – Figma: Card/light. Bilden överst i hela bredden (375 × 481),
+     sedan ett grid med rubrik och pil, text och färgrutorna nere till höger.
+     Grå linje bara nertill. */
+  .spotlight.spotlight {
+    grid-template-rows: auto 80px auto 168px;
+    row-gap: 8px;
+    padding: 8px 16px 36px;
+    box-shadow: 0 1px 0 var(--color-line);
+  }
+
+  .spotlight > * {
+    margin: 0;
+  }
+
+  .spotlight-media {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    width: calc(100% + 32px);
+    max-width: none;
+    height: auto;
+    margin-inline: -16px;
+    aspect-ratio: 375 / 481;
+  }
+
+  .spotlight-heading {
+    grid-column: 1 / span 5;
+    grid-row: 2;
+    align-self: end;
+    gap: 2px;
+    padding-bottom: 4px;
+  }
+
+  /* Figma: Title 2 – Medium 32px, radhöjd 120 % (38px) */
+  .spotlight-title {
+    font-size: var(--fs-lead);
+    font-weight: 500;
+    line-height: 1.1875;
+  }
+
+  .spotlight-arrow {
+    grid-column: 6;
+    grid-row: 2;
+    align-self: start;
+    justify-self: end;
+    margin: 39px 4.5px 0 0;
+  }
+
+  .spotlight-arrow-desktop { display: none; }
+  .spotlight-arrow-mobile  { display: block; }
+
+  .spotlight-text {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    align-self: start;
+    max-width: none;
+    padding-bottom: 24px;
+  }
+
+  /* Färgrutorna: kolumn 4–6 (167,5 × 160,4), ljusast till vänster */
+  .spotlight-swatches {
+    grid-column: 4 / -1;
+    grid-row: 4;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 80.22px 80.22px;
+    width: auto;
+  }
+
+  .swatch--pale { grid-column: 1; grid-row: 1; border-radius: 2px 0 0 0; }
+  .swatch--mint { grid-column: 1; grid-row: 2; border-radius: 0 0 0 2px; }
+  .swatch--deep { grid-column: 2; grid-row: 1 / span 2; border-radius: 0 2px 2px 0; }
+
+  /* Alla projekt – Figma: Frame 94. Rubriken syns, två kort per rad,
+     kvadratiska bilder, namn i 16px Bold och kategori i 12px versaler. */
+  .projects-title {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip: auto;
+    padding: 18px 24px 0;
+    font-size: var(--fs-lead);
+    font-weight: 500;
+    line-height: 1.1875;          /* 38px */
+  }
+
+  .projects {
+    column-gap: 8px;
+    row-gap: 18.97px;
+    padding: 16px 16px 2.97px;
+  }
+
+  .project-card {
+    grid-column: span 3;
+    gap: 2.76px;
+    padding-bottom: 0;
+  }
+
+  .project-card-media {
+    aspect-ratio: 1;
+  }
+
+  .project-card-title {
+    font-size: var(--fs-body);
+    line-height: var(--lh-body);  /* 22px */
+  }
+
+  /* Figma: Caption body – Regular 12px, radhöjd 140 %, versaler */
+  .project-card-category {
+    font-size: 0.75rem;
+    line-height: 1.4;
+    letter-spacing: 0;
+  }
+
+  /* Footer – Figma: Frame 86. 18px / 8px / 36px luft, loggan med 8px luft
+     runt, namn och mejl under och ikonerna nere till höger. 195px hög. */
+  .site-footer {
+    row-gap: 8px;
+    padding: 18px 8px 36px;
+  }
+
+  .footer-logo {
+    grid-column: 1 / span 2;
+    padding: 8px;
+  }
+
+  .footer-logo img {
+    width: 79.86px;
+    height: 73px;
+  }
+
+  .footer-contact {
+    grid-column: 1 / span 4;
+    padding-bottom: 0;
+  }
+
+  .footer-social {
+    grid-column: 5 / -1;
+    justify-self: end;
+    gap: 16px;
+  }
+
+  /* About – Figma: About (mobil). 58px mellan sektionerna. Introtexten i
+     20px, porträttet till höger (226 × 291) och listorna i två kolumner.
+     Vattenbilden finns inte i mobildesignen. */
+  .page-about {
+    --gap-top: 58px;
+    --page-gap: 0px;
+    --gap-bottom: 58px;
+  }
+
+  .about-intro {
+    padding: 16px 16px 0;
+  }
+
+  /* Figma: Body L – Regular 20px, radhöjd 140 %, grå */
+  .about-intro-text {
+    grid-column: 1 / span 5;
+    padding: 32px 8px;
+    font-size: 1.25rem;
+    font-weight: 400;
+    line-height: 1.4;
+    color: var(--color-text-secondary);
+  }
+
+  .about-images {
+    row-gap: 24px;
+    padding: 24px 16px 16px;
+  }
+
+  /* Figma: Frame 93 – Body M, grå, 8px luft i sidled */
+  .about-note {
+    display: block;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    padding: 0 8px;
+    font-size: var(--fs-body);
+    line-height: var(--lh-body);
+    color: var(--color-text-secondary);
+  }
+
+  .about-image--water {
+    display: none;
+  }
+
+  .about-image--portrait {
+    grid-column: 3 / -1;
+    height: 290.9px;
+  }
+
+  .about-skills {
+    margin-top: 58px;
+    row-gap: 36px;
+    padding: 16px;
+  }
+
+  .skill-group--employers  { grid-column: 1 / span 3; grid-row: 1; }
+  .skill-group--skills     { grid-column: 4 / span 3; grid-row: 1; }
+  .skill-group--tools      { grid-column: 1 / span 3; grid-row: 2; }
+  .skill-group--education  { grid-column: 1 / span 5; grid-row: 3; }
+  .cv-link                 { grid-column: 4 / span 3; grid-row: 2; }
+
+  /* Projektsidan – Figma: Project (mobil). Filmen 375 × 481, 32px / 16px /
+     70px luft och 24px mellan raderna. Bilderna i slidern är 299 × 374. */
+  .project-hero {
+    height: auto;
+    aspect-ratio: 375 / 481;
+  }
+
+  .project-body {
+    row-gap: 24px;
+    padding: 32px 16px 70px;
+  }
+
+  .project-title {
+    font-size: var(--fs-lead);
+    line-height: 1.1875;
+  }
+
+  .project-slider {
+    margin-right: -16px;
+    padding-right: 16px;
+  }
+
+  .project-slide {
+    width: 299.2px;
+  }
+
+  /* Figma: Body L – Regular 20px, radhöjd 140 %, svart */
+  .project-quote {
+    grid-column: 1 / -1;
+    padding-block: 24px;
+  }
+
+  .project-quote p {
+    max-width: 297.83px;
+    font-size: 1.25rem;
+    line-height: 1.4;
+  }
+
+  .project-text {
+    grid-column: 1 / -1;
+    margin-top: 76.39px;
+  }
+
+  .project-image {
+    grid-column: 1 / -1;
+  }
+
+  /* Playground – Figma: Frame 95. Två bilder per rad med 16px mellanrum,
+     32px under menyn och över footern. Mobilen visar åtta utvalda bilder
+     i Figmas ordning (pg-card--mobile och --m i playground.html). */
+  .page-playground {
+    --gap-top: 32px;
+    --gap-bottom: 32px;
+  }
+
+  .playground-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    padding: 8px 16px;
+  }
+
+  .pg-card.pg-card {
+    display: none;
+    grid-column: auto;
+  }
+
+  .pg-card.pg-card--mobile {
+    display: block;
+    order: var(--m);
   }
 }
 

@@ -1,2 +1,9 @@
 portfolio.bundle
 git-sync.cmd
+
+# Originalfilmer stannar i mappen men kommer inte med i repot.
+# Bara de färdiga filmerna (pg-*.mp4 och ex60-*.mp4) och README publiceras.
+assets/videos/*
+!assets/videos/pg-*.mp4
+!assets/videos/ex60-*.mp4
+!assets/videos/README.md

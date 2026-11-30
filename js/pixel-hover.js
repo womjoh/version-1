@@ -1,13 +1,18 @@
 /* ==========================================================================
-   Test: pixlar vid hover (index-pixlar.html)
+   Pixlar vid hover i karusellen (startsidan)
    När musen kommer in över en bild i karusellen blir bilden till stora,
-   tydliga pixlar i fyra snabba steg (fint → grovt). När musen lämnar bilden
-   går det baklänges tillbaka till fotot. Pixlarna har bildens egna färger.
+   tydliga pixlar i fyra snabba steg (fint → grovt) och textrutan visas
+   (CSS). När musen lämnar bilden går det baklänges tillbaka till fotot.
+   Pixlarna har bildens egna färger.
 
    Så funkar det: bilden ritas förminskad i en liten canvas (en pixel per
    block) och förstoras sedan utan utjämning i en canvas ovanpå bilden.
    Ingen pixeldata läses, så det fungerar även när sidan öppnas direkt
    från mappen.
+
+   Textrutan följer pixlarna: den får en bredd och höjd i hela block och
+   rutnätet läggs så att rutans kanter hamnar exakt på blockens kanter.
+   Blocken är kvadratiska, och vid bildens kanter kan de vara avskurna.
    ========================================================================== */
 
 (() => {
@@ -19,7 +24,7 @@
     link.tabIndex = -1;
   });
 
-  // Touchskärmar har ingen hover – där syns namnet alltid (CSS) och inga pixlar
+  // Touchskärmar har ingen hover – där syns textrutan alltid (CSS) och inga pixlar
   if (!window.matchMedia("(hover: hover)").matches) return;
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -40,22 +45,54 @@
 
     const frame = link.querySelector(".carousel-frame");
     const img = frame.querySelector("img");
+    const label = frame.querySelector(".carousel-label");
     const canvas = document.createElement("canvas");
     canvas.className = "carousel-pixels";
     canvas.setAttribute("aria-hidden", "true");
-    frame.insertBefore(canvas, frame.querySelector(".carousel-pin"));
+    frame.insertBefore(canvas, label); // textrutan ligger överst
 
     const small = document.createElement("canvas");
     card = {
-      frame, img, canvas, small,
+      frame, img, label, canvas, small,
       ctx: canvas.getContext("2d"),
       smallCtx: small.getContext("2d"),
-      level: -1,   // -1 = foto, 0–3 = pixelsteg
+      grid: { x: 0, y: 0 }, // en punkt där blockens kanter ska gå
+      level: -1,             // -1 = foto, 0–3 = pixelsteg
       target: -1,
       timer: 0,
     };
     cards.set(link, card);
     return card;
+  };
+
+  // Ge textrutan en storlek i hela block, centrerad i ramen, och lägg
+  // rutnätet så att rutans hörn hamnar på blockens kanter.
+  const fitLabel = (card, block) => {
+    const { frame, label } = card;
+    const frameW = frame.clientWidth;
+    const frameH = frame.clientHeight;
+    if (!label) {
+      card.grid = { x: frameW / 2, y: frameH / 2 };
+      return;
+    }
+
+    // Rutans naturliga storlek, utan minsta bredd från CSS
+    label.style.width = "";
+    label.style.height = "";
+    label.style.minWidth = "0px";
+    const naturalW = label.offsetWidth;
+    const naturalH = label.offsetHeight;
+
+    // Minsta bredd som i Figma (--label-min, t.ex. 50 % av den stående bilden)
+    const minShare = parseFloat(getComputedStyle(label.closest(".carousel-item")).getPropertyValue("--label-min")) || 0;
+    const minBlocks = Math.round((frameW * minShare) / 100 / block);
+
+    const cols = Math.max(1, minBlocks, Math.ceil((naturalW - 0.5) / block));
+    const rows = Math.max(1, Math.ceil((naturalH - 0.5) / block));
+    label.style.width = `${cols * block}px`;
+    label.style.height = `${rows * block}px`;
+
+    card.grid = { x: (frameW - cols * block) / 2, y: (frameH - rows * block) / 2 };
   };
 
   // Rita bilden som pixlar med en viss blockstorlek
@@ -81,11 +118,12 @@
     const dx = imgBox.left + (imgBox.width - dw) / 2 - frameBox.left;
     const dy = imgBox.top + (imgBox.height - dh) / 2 - frameBox.top;
 
-    // Jämnt antal hela block i bredd och höjd, så att rutnätet går jämnt ut
-    const cols = Math.max(1, Math.round(frameBox.width / block));
-    const rows = Math.max(1, Math.round(frameBox.height / block));
-    const bx = frameBox.width / cols;
-    const by = frameBox.height / rows;
+    // Rutnätet börjar till vänster om och ovanför ramen, så att en
+    // blockkant går genom textrutans hörn (card.grid)
+    const ox = card.grid.x - Math.ceil(card.grid.x / block) * block;
+    const oy = card.grid.y - Math.ceil(card.grid.y / block) * block;
+    const cols = Math.max(1, Math.ceil((frameBox.width - ox) / block));
+    const rows = Math.max(1, Math.ceil((frameBox.height - oy) / block));
 
     card.small.width = cols;
     card.small.height = rows;
@@ -93,16 +131,17 @@
     card.smallCtx.imageSmoothingQuality = "high";
     card.smallCtx.filter = "saturate(1.2) contrast(1.05)"; // lite klarare färger
     card.smallCtx.clearRect(0, 0, cols, rows);
-    card.smallCtx.drawImage(card.img, dx / bx, dy / by, dw / bx, dh / by);
+    card.smallCtx.drawImage(card.img, (dx - ox) / block, (dy - oy) / block, dw / block, dh / block);
 
     card.ctx.imageSmoothingEnabled = false;
     card.ctx.clearRect(0, 0, width, height);
-    card.ctx.drawImage(card.small, 0, 0, cols, rows, 0, 0, width, height);
+    card.ctx.drawImage(card.small, 0, 0, cols, rows, ox * dpr, oy * dpr, cols * block * dpr, rows * block * dpr);
   };
 
   // Stega mot pixlar (in) eller tillbaka till foto (ut)
   const go = (link, toPixels) => {
     const card = setup(link);
+    if (toPixels) fitLabel(card, STEPS[STEPS.length - 1] * carouselScale());
     card.target = toPixels ? STEPS.length - 1 : -1;
     if (card.timer) return; // pågår redan – den nya riktningen tas med
 

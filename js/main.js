@@ -3,7 +3,8 @@
    Lite JavaScript för det som inte går med bara HTML och CSS:
    1. Karusellen loopar i det oändliga åt båda hållen, och bilderna glider
       lite i sidled i sina ramar när man scrollar (parallax).
-   2. Videon står still för den som valt minskad rörelse.
+   2. Filmerna (Playground) står still för den som valt minskad rörelse.
+   Pixlarna vid hover ligger i js/pixel-hover.js.
    ========================================================================== */
 
 
@@ -42,11 +43,16 @@
     rowWidth = originals[0].offsetLeft - track.children[0].offsetLeft;
   };
 
-  // Startläge som i Figma: originalraden centrerad på skärmen
-  // (getBoundingClientRect ger exakta mått med decimaler)
+  // Startläge som i Figma: raden centrerad på skärmen
+  // (getBoundingClientRect ger exakta mått med decimaler).
+  // På mobil börjar raden med bild nummer data-mobile-start (räknat från 0),
+  // som i Figmas mobildesign. Raden går då vidare in i kopiorna efter originalen.
   const center = () => {
-    const first = originals[0].getBoundingClientRect();
-    const last = originals[originals.length - 1].getBoundingClientRect();
+    const isMobile = window.matchMedia("(max-width: 767px)").matches;
+    const start = isMobile ? Number(carousel.dataset.mobileStart) || 0 : 0;
+    const n = originals.length;
+    const first = originals[start].getBoundingClientRect();
+    const last = track.children[2 * n + start - 1].getBoundingClientRect();
     const box = carousel.getBoundingClientRect();
     const visibleRow = last.right - first.left;
     const firstInTrack = first.left - box.left + carousel.scrollLeft;
@@ -183,7 +189,7 @@
 
 
 /* --------------------------------------------------------------------------
-   2. Video och minskad rörelse
+   2. Filmer och minskad rörelse
    -------------------------------------------------------------------------- */
 
 (() => {
