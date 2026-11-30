@@ -15,7 +15,8 @@
 
 @font-face {
   font-family: "DM Sans";
-  src: url("../assets/fonts/dm-sans-latin-opsz-normal.woff2") format("woff2-variations");
+  src: url("../assets/fonts/dm-sans-latin-opsz-normal.woff2") format("woff2-variations"),
+       url("../assets/fonts/dm-sans-latin-opsz-normal.woff2") format("woff2");
   font-weight: 100 1000;
   font-style: normal;
   font-display: swap;
@@ -24,7 +25,8 @@
 
 @font-face {
   font-family: "DM Sans";
-  src: url("../assets/fonts/dm-sans-latin-ext-opsz-normal.woff2") format("woff2-variations");
+  src: url("../assets/fonts/dm-sans-latin-ext-opsz-normal.woff2") format("woff2-variations"),
+       url("../assets/fonts/dm-sans-latin-ext-opsz-normal.woff2") format("woff2");
   font-weight: 100 1000;
   font-style: normal;
   font-display: swap;
@@ -981,8 +983,10 @@ main {
   height: 12px;
 }
 
-/* Menyn täcker hela skärmen när den är öppen */
+/* Menyn täcker hela skärmen när den är öppen. Den är dold tills den öppnas,
+   även i äldre webbläsare utan popover (där sköter js/main.js öppna/stäng). */
 .mobile-menu {
+  display: none;
   position: fixed;
   inset: 0;
   width: 100%;
@@ -995,6 +999,13 @@ main {
   overflow-y: auto;
   color: var(--color-text);
   background-color: var(--color-menu-bg);
+}
+
+.mobile-menu.is-open {
+  display: flex;
+  flex-direction: column;
+  gap: 76px;
+  z-index: 100;
 }
 
 .mobile-menu:popover-open {
@@ -1399,8 +1410,13 @@ body:has(.mobile-menu:popover-open) {
   .skill-group--employers  { grid-column: 1 / span 3; grid-row: 1; }
   .skill-group--skills     { grid-column: 4 / span 3; grid-row: 1; }
   .skill-group--tools      { grid-column: 1 / span 3; grid-row: 2; }
-  .skill-group--education  { grid-column: 1 / span 5; grid-row: 3; }
-  .cv-link                 { grid-column: 4 / span 3; grid-row: 2; }
+  .skill-group--education  { grid-column: 4 / span 3; grid-row: 2; }
+  .cv-link                 { grid-column: 4 / -1; grid-row: 3; justify-self: end; }
+
+  /* Skolornas namn visas bara på desktop, så att Education får plats bredvid Tools */
+  .skill-detail {
+    display: none;
+  }
 
   /* Projektsidan – Figma: Project (mobil). Filmen 375 × 481, 32px / 16px /
      70px luft och 24px mellan raderna. Bilderna i slidern är 299 × 374. */
@@ -1476,6 +1492,12 @@ body:has(.mobile-menu:popover-open) {
 
 @media (min-width: 768px) {
   .mobile-menu,
+  .mobile-menu.is-open {
+    display: none;
+  }
+}
+
+@media (min-width: 768px) {
   .mobile-menu:popover-open {
     display: none;
   }

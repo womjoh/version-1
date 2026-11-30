@@ -117,7 +117,7 @@ version 1/
 ### ✅ Mobilversion (333:11696)
 - **Meny:** 67 px hög med loggan (40 × 35) och hamburgaren. Öppen meny: blågrå, loggan och ett streck som stänger, länkar i 40 px Medium (Title 1, −1 % spärrning) med 16 px mellanrum och ikonerna längst ner.
 - **Start:** karusellen med stående 260 × 325 och liggande 300 × 200, 60 px över och 80 px under. Raden börjar med bildörren, så att instrumentpanelen och löparen syns först, som i Figma. Spår med bilden överst, rubrik i 32 px, pil, text och färgrutorna nere till höger. *All Projects* med kvadratiska bilder två och två. 28 px mellan sektionerna (uppdaterat i Figma 30 nov).
-- **About:** introtexten i 20 px, porträttet till höger och listorna i två kolumner. 58 px mellan sektionerna.
+- **About:** introtexten i 20 px, porträttet till höger och listorna i två kolumner: Employees och Skills, sedan Tools och Education, och Download CV längst ner till höger (Figma 30 nov). På mobil visas inte skolornas namn i Education, så att listan får plats bredvid Tools. *Colour consult certificate* blir två rader, eftersom DM Sans är bredare än Satoshi och raden annars går utanför skärmen. 58 px mellan sektionerna.
 - **Playground:** två bilder per rad med 16 px mellanrum.
 - **Footer:** 195 px hög med loggan, namn och mejl och ikonerna nere till höger.
 - Kontrollerat vid 375 px mot Figma: menyn, karusellen, Spår, projektkorten, About, Playground, footern och den öppna menyn ligger på Figmas pixlar. Kontrollerat vid 320, 414, 600 och 767 px att inget blir bredare än skärmen, och att desktop är oförändrad.

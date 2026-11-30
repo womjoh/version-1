@@ -3,7 +3,8 @@
    Lite JavaScript för det som inte går med bara HTML och CSS:
    1. Karusellen loopar i det oändliga åt båda hållen, och bilderna glider
       lite i sidled i sina ramar när man scrollar (parallax).
-   2. Filmerna (Playground) står still för den som valt minskad rörelse.
+   2. Filmerna står still för den som valt minskad rörelse.
+   3. Mobilmenyn öppnas och stängs även i äldre webbläsare utan popover.
    Pixlarna vid hover ligger i js/pixel-hover.js.
    ========================================================================== */
 
@@ -199,5 +200,34 @@
   document.querySelectorAll("video[autoplay]").forEach((video) => {
     video.removeAttribute("autoplay");
     video.pause();
+  });
+})();
+
+
+/* --------------------------------------------------------------------------
+   3. Mobilmenyn i äldre webbläsare
+   Menyn använder HTML:s popover. Webbläsare som inte har popover (till
+   exempel Safari före iOS 17) får samma öppna/stäng med en klass i stället.
+   -------------------------------------------------------------------------- */
+
+(() => {
+  if (HTMLElement.prototype.hasOwnProperty("popover")) return;
+  const menu = document.getElementById("mobile-menu");
+  if (!menu) return;
+
+  const setOpen = (open) => {
+    menu.classList.toggle("is-open", open);
+    document.body.style.overflow = open ? "hidden" : "";
+  };
+
+  document.querySelectorAll("[popovertarget='mobile-menu']").forEach((button) => {
+    button.addEventListener("click", () => {
+      const action = button.getAttribute("popovertargetaction");
+      setOpen(action === "hide" ? false : !menu.classList.contains("is-open"));
+    });
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") setOpen(false);
   });
 })();
