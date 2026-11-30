@@ -783,11 +783,16 @@ main {
   box-shadow: 0 1px 0 var(--color-line);
 }
 
+/* Filmen visas hel, utan beskärning, i sina egna proportioner (884 × 1180).
+   På desktop är den centrerad och lika hög som en stor skärmbild. */
 .project-hero {
-  width: 100%;
-  height: clamp(420px, 70vh, 760px);
-  object-fit: cover;
-  background-color: #1a1a1a;
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: clamp(420px, 80vh, 900px);
+  aspect-ratio: 884 / 1180;
+  margin-inline: auto;
+  object-fit: contain;
 }
 
 .project-body {
@@ -1420,9 +1425,10 @@ body:has(.mobile-menu:popover-open) {
 
   /* Projektsidan – Figma: Project (mobil). Filmen 375 × 481, 32px / 16px /
      70px luft och 24px mellan raderna. Bilderna i slidern är 299 × 374. */
+  /* Mobil: hela skärmbredden, hela filmen syns */
   .project-hero {
+    width: 100%;
     height: auto;
-    aspect-ratio: 375 / 481;
   }
 
   .project-body {

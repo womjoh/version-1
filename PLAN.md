@@ -123,7 +123,7 @@ version 1/
 - Kontrollerat vid 375 px mot Figma: menyn, karusellen, Spår, projektkorten, About, Playground, footern och den öppna menyn ligger på Figmas pixlar. Kontrollerat vid 320, 414, 600 och 767 px att inget blir bredare än skärmen, och att desktop är oförändrad.
 
 ### ✅ Projektsidan Volvo EX60 (mobil: Project 333:11716)
-- Film överst (skärminspelningen av baksätet), rubriken *Volvo EX60* med *CMF / Forest Light*, en rad med tre bilder som scrollas i sidled (den första är filmen med lövskuggor), citatet från Volvo Cars, texten om lövmönstret och bilden vid sjön som går ut till kanten.
+- Film överst (skärminspelningen av baksätet), hel och utan beskärning: i hela bredden på mobil och centrerad på desktop. Sedan rubriken *Volvo EX60* med *CMF / Forest Light*, en rad med tre bilder som scrollas i sidled (baksätet, filmen med lövskuggor och skogen, ordning enligt Figma 30 nov), citatet från Volvo Cars, texten om lövmönstret och bilden vid sjön.
 - Mobilen följer Figma: kontrollerat vid 375 px. Desktop är en tillfällig version i samma ordning tills den är designad.
 - Bild 2 och 3 i slidern (skogen och baksätet) är exporterade från Figma via en tillfällig kopia som togs bort direkt, eftersom originalen ligger utanför telefonramen.
 

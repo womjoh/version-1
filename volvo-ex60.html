@@ -6,8 +6,8 @@
   <title>Volvo EX60 – Forest Light – Matilda Johansson</title>
   <meta name="description" content="Volvo EX60 Forest Light: the leaf pattern for the light projection in the cabin, by Matilda Johansson.">
 
-  <link rel="stylesheet" href="css/style.css?v=20261130d">
-  <script src="js/main.js?v=20261130d" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=20261130e">
+  <script src="js/main.js?v=20261130e" defer></script>
 </head>
 <body class="page-project">
 
@@ -85,10 +85,10 @@
     <!-- Figma: Project (mobil, 333:11716). Projektsidan för Volvo EX60 – Forest Light.
          Desktop är en tillfällig version tills den är designad. -->
     <article class="project" aria-labelledby="project-title">
-      <!-- Figma: Hero image – film (skärminspelning av baksätet), 375 × 481 på mobil.
-           Desktop får hela bredden av filmen (ex60-hero-wide.mp4). -->
+      <!-- Figma: Hero image – film (skärminspelning av baksätet). Filmen visas hel,
+           utan beskärning. Desktop får en skarpare version (ex60-hero-wide.mp4). -->
       <video class="project-hero" autoplay muted loop playsinline preload="metadata"
-             poster="assets/images/ex60-hero.jpg" width="600" height="770"
+             poster="assets/images/ex60-hero.jpg" width="884" height="1180"
              aria-label="Rear seats in the Volvo EX60 with the Forest Light projection moving across them">
         <source src="assets/videos/ex60-hero-wide.mp4" type="video/mp4" media="(min-width: 768px)">
         <source src="assets/videos/ex60-hero.mp4" type="video/mp4">
@@ -100,8 +100,13 @@
           <p class="project-category">CMF / Forest Light</p>
         </header>
 
-        <!-- Figma: slider – tre bilder på 299 × 374 som scrollas i sidled -->
+        <!-- Figma: slider – tre bilder på 299 × 374 som scrollas i sidled:
+             baksätet, filmen med lövskuggor och skogen -->
         <ul class="project-slider" role="list" aria-label="Images from the project" tabindex="0">
+          <li class="project-slide">
+            <img src="assets/images/ex60-seats.jpg" width="479" height="598" loading="lazy"
+                 alt="Rear seats in the Volvo EX60 with soft, dappled light falling across the upholstery">
+          </li>
           <li class="project-slide">
             <video autoplay muted loop playsinline preload="metadata" poster="assets/images/ex60-leaves.jpg" width="480" height="600"
                    aria-label="Dappled leaf shadows moving across the ground">
@@ -111,10 +116,6 @@
           <li class="project-slide">
             <img src="assets/images/ex60-forest.jpg" width="479" height="598" loading="lazy"
                  alt="A light Volvo EX60 driving on a road through a tall pine forest at dusk">
-          </li>
-          <li class="project-slide">
-            <img src="assets/images/ex60-seats.jpg" width="479" height="598" loading="lazy"
-                 alt="Rear seats in the Volvo EX60 with soft, dappled light falling across the upholstery">
           </li>
         </ul>
 
