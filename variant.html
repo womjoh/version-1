@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Matilda Johansson – Portfolio (variant: pixlar och färg)</title>
+  <meta name="description" content="Portfolio of Matilda Johansson, a designer working across digital and physical design.">
+  <meta name="robots" content="noindex">
+
+  <!--
+    TESTSIDA – variant av startsidan, rör inte index.html.
+    1. Fjällbild som blir till pixlar där musen rör sig – från natur till digitalt.
+    2. Ett projekt per helsida: bakgrunden tonar över till varje projekts färg när man scrollar.
+    3. Översikt: alla projekt i ett grid med filter (Digital / Physical).
+    Delar typsnitt, meny, mobilmeny och footer med style.css. Det nya ligger i variant.css och variant.js.
+  -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/variant.css">
+  <script src="js/variant.js" defer></script>
+</head>
+<body class="variant">
+
+  <!-- Samma meny som index.html. Här ligger den ovanpå fjällbildens ljusa himmel. -->
+  <header class="site-header">
+    <a class="site-logo" href="index.html">
+      <picture>
+        <source media="(max-width: 767px)" srcset="assets/icons/logo-mobile.svg" width="40" height="35">
+        <img src="assets/icons/logo.svg" alt="Matilda Johansson, start page" width="79" height="72">
+      </picture>
+    </a>
+
+    <!-- Desktop och surfplatta: fyra länkar i mitten och Contact till höger -->
+    <nav class="site-nav" aria-label="Main">
+      <ul class="nav-links" role="list">
+        <li><a class="nav-link" href="#">Digital Design</a></li>
+        <li><a class="nav-link" href="#">Physical Design</a></li>
+        <li><a class="nav-link" href="#">Playground</a></li>
+        <li><a class="nav-link" href="#">About</a></li>
+      </ul>
+    </nav>
+    <a class="nav-link nav-contact" href="#">Contact</a>
+
+    <!-- Mobil: hamburgaren öppnar menyn med HTML:s popover, utan JavaScript.
+         Figma: Navigation/Mobile (stängd) och Navigation/Mobile/True (143:1185) -->
+    <button class="menu-toggle" type="button" popovertarget="mobile-menu" aria-label="Open menu">
+      <img src="assets/icons/menu.svg" alt="" width="24" height="12">
+    </button>
+
+    <div class="mobile-menu" id="mobile-menu" popover>
+      <div class="mobile-menu-header">
+        <a class="mobile-menu-logo" href="index.html">
+          <img src="assets/icons/logo-mobile.svg" alt="Matilda Johansson, start page" width="40" height="35">
+        </a>
+        <button class="mobile-menu-close" type="button" popovertarget="mobile-menu" popovertargetaction="hide" aria-label="Close menu">
+          <svg width="29" height="29" viewBox="0 0 29 29" fill="none" aria-hidden="true" focusable="false">
+            <line x1="20.5724" y1="7.84465" x2="7.84443" y2="20.5726" stroke="currentColor" stroke-width="2" stroke-linecap="square" />
+            <line x1="20.4399" y1="20.5721" x2="7.71196" y2="7.84417" stroke="currentColor" stroke-width="2" stroke-linecap="square" />
+          </svg>
+        </button>
+      </div>
+
+      <nav aria-label="Main">
+        <ul class="mobile-menu-links" role="list">
+          <li><a class="mobile-menu-link" href="#">Cases</a></li>
+          <li><a class="mobile-menu-link" href="#">About</a></li>
+          <li><a class="mobile-menu-link" href="#">Contact</a></li>
+        </ul>
+      </nav>
+
+      <ul class="social-links mobile-menu-social" role="list">
+        <li>
+          <a class="social-link" href="https://www.instagram.com/w.o.m.j/" rel="me" aria-label="Instagram">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M7 2H17C19.7614 2 22 4.23858 22 7V17C22 19.7614 19.7614 22 17 22H7C4.23858 22 2 19.7614 2 17V7C2 4.23858 4.23858 2 7 2Z" />
+              <path d="M16.0002 11.37C16.1236 12.2022 15.9815 13.0522 15.594 13.799C15.2065 14.5458 14.5933 15.1514 13.8418 15.5297C13.0903 15.9079 12.2386 16.0396 11.408 15.9059C10.5773 15.7723 9.80996 15.3801 9.21503 14.7852C8.62011 14.1902 8.22793 13.4229 8.09426 12.5922C7.9606 11.7615 8.09226 10.9099 8.47052 10.1584C8.84878 9.40685 9.45438 8.79374 10.2012 8.40624C10.948 8.01874 11.7979 7.87658 12.6302 8C13.4791 8.12588 14.265 8.52146 14.8719 9.1283C15.4787 9.73515 15.8743 10.5211 16.0002 11.37Z" />
+              <path d="M17.5 6.5H17.51" />
+            </svg>
+          </a>
+        </li>
+        <li>
+          <a class="social-link" href="https://www.linkedin.com/in/matilda-johansson/" rel="me" aria-label="LinkedIn">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M16 8C17.5913 8 19.1174 8.63214 20.2426 9.75736C21.3679 10.8826 22 12.4087 22 14V21H18V14C18 13.4696 17.7893 12.9609 17.4142 12.5858C17.0391 12.2107 16.5304 12 16 12C15.4696 12 14.9609 12.2107 14.5858 12.5858C14.2107 12.9609 14 13.4696 14 14V21H10V14C10 12.4087 10.6321 10.8826 11.7574 9.75736C12.8826 8.63214 14.4087 8 16 8Z" />
+              <path d="M2 9H6V21H2V9Z" />
+              <path d="M6 4C6 5.10457 5.10457 6 4 6C2.89543 6 2 5.10457 2 4C2 2.89543 2.89543 2 4 2C5.10457 2 6 2.89543 6 4Z" />
+            </svg>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Fjällbild som blir till pixlar där musen rör sig (variant.js ritar pixlarna i canvas) -->
+    <section class="hero" aria-label="Introduction" data-theme style="--theme-bg: #2f3524; --theme-fg: #f4f2ee; --theme-muted: #dcd8cf;">
+      <img class="hero-photo" src="assets/images/hero-fjall.jpg" width="1616" height="1080" fetchpriority="high"
+           alt="Two people walking across green mountain heath at dusk, with small lakes and a distant peak">
+      <canvas class="hero-pixels" aria-hidden="true"></canvas>
+
+      <div class="hero-text">
+        <h1 class="hero-name">Matilda Johansson</h1>
+        <p class="hero-statement">Moving between digital and physical design, I aim to create timeless design that touches through the senses.</p>
+      </div>
+      <a class="hero-scroll" href="#volvo-c40">Selected work</a>
+    </section>
+
+    <!-- 2. Ett projekt per helsida, med färg ur projektets egen palett -->
+    <section class="project project--left" id="volvo-c40" aria-labelledby="volvo-c40-title"
+             data-theme style="--theme-bg: #1b222b; --theme-fg: #f2f2ef; --theme-muted: #a9b3bf;">
+      <a class="project-media" href="#" tabindex="-1" aria-hidden="true">
+        <img src="assets/images/car-light-wide.jpg" width="866" height="576" alt="Dark car dashboard with a softly lit, layered contour pattern" loading="lazy">
+      </a>
+      <div class="project-text">
+        <p class="project-index">01 / 05</p>
+        <h2 class="project-title" id="volvo-c40-title">Volvo C40</h2>
+        <p class="project-category">CMF / Deco</p>
+        <p class="project-summary">Short description of the project. One or two sentences about the question, the material and the result.</p>
+        <a class="project-link" href="#">View project <svg width="38" height="38" viewBox="0 0 38 38" fill="none" aria-hidden="true" focusable="false"><path d="M35.3975 1.95586C35.3975 2.12154 35.5318 2.25586 35.6975 2.25586H35.7498C35.9155 2.25586 36.0498 2.39017 36.0498 2.55586V35.8533C36.0498 36.019 35.9155 36.1533 35.7498 36.1533H35.3498C35.1841 36.1533 35.0498 36.019 35.0498 35.8533V4.41665C35.0498 4.14938 34.7267 4.01553 34.5377 4.20451L3.18576 35.5564C3.06861 35.6736 2.87866 35.6736 2.7615 35.5564L2.47873 35.2737C2.36158 35.1565 2.36158 34.9665 2.47873 34.8494L34.316 3.01213C34.505 2.82314 34.3711 2.5 34.1039 2.5H1.8C1.63431 2.5 1.5 2.36569 1.5 2.2V1.8C1.5 1.63431 1.63431 1.5 1.8 1.5H35.0975C35.2631 1.5 35.3975 1.63431 35.3975 1.8V1.95586Z" fill="currentColor" stroke="currentColor" stroke-width="3" /></svg></a>
+      </div>
+    </section>
+    <section class="project project--right" id="fjall" aria-labelledby="fjall-title"
+             data-theme style="--theme-bg: #cfd0cf; --theme-fg: #1d1d1b; --theme-muted: #55575a;">
+      <a class="project-media" href="#" tabindex="-1" aria-hidden="true">
+        <img src="assets/images/fjall-honeycomb.jpg" width="560" height="560" alt="Close-up of a soft grey textile with a raised, honeycomb-like pattern" loading="lazy">
+      </a>
+      <div class="project-text">
+        <p class="project-index">02 / 05</p>
+        <h2 class="project-title" id="fjall-title">Fjäll</h2>
+        <p class="project-category">CMF / Textile design</p>
+        <p class="project-summary">Short description of the project. One or two sentences about the question, the material and the result.</p>
+        <a class="project-link" href="#">View project <svg width="38" height="38" viewBox="0 0 38 38" fill="none" aria-hidden="true" focusable="false"><path d="M35.3975 1.95586C35.3975 2.12154 35.5318 2.25586 35.6975 2.25586H35.7498C35.9155 2.25586 36.0498 2.39017 36.0498 2.55586V35.8533C36.0498 36.019 35.9155 36.1533 35.7498 36.1533H35.3498C35.1841 36.1533 35.0498 36.019 35.0498 35.8533V4.41665C35.0498 4.14938 34.7267 4.01553 34.5377 4.20451L3.18576 35.5564C3.06861 35.6736 2.87866 35.6736 2.7615 35.5564L2.47873 35.2737C2.36158 35.1565 2.36158 34.9665 2.47873 34.8494L34.316 3.01213C34.505 2.82314 34.3711 2.5 34.1039 2.5H1.8C1.63431 2.5 1.5 2.36569 1.5 2.2V1.8C1.5 1.63431 1.63431 1.5 1.8 1.5H35.0975C35.2631 1.5 35.3975 1.63431 35.3975 1.8V1.95586Z" fill="currentColor" stroke="currentColor" stroke-width="3" /></svg></a>
+      </div>
+    </section>
+    <section class="project project--left" id="spar" aria-labelledby="spar-title"
+             data-theme style="--theme-bg: #3e5466; --theme-fg: #f4f4f1; --theme-muted: #c4ced8;">
+      <a class="project-media" href="#" tabindex="-1" aria-hidden="true">
+        <img src="assets/images/spar-hero.jpg" width="551" height="673" alt="Runner in black reflective clothing climbing a rock at dusk" loading="lazy">
+      </a>
+      <div class="project-text">
+        <p class="project-index">03 / 05</p>
+        <h2 class="project-title" id="spar-title">Spår</h2>
+        <p class="project-category">Branding</p>
+        <p class="project-summary">Short description of the project. One or two sentences about the question, the material and the result.</p>
+        <a class="project-link" href="#">View project <svg width="38" height="38" viewBox="0 0 38 38" fill="none" aria-hidden="true" focusable="false"><path d="M35.3975 1.95586C35.3975 2.12154 35.5318 2.25586 35.6975 2.25586H35.7498C35.9155 2.25586 36.0498 2.39017 36.0498 2.55586V35.8533C36.0498 36.019 35.9155 36.1533 35.7498 36.1533H35.3498C35.1841 36.1533 35.0498 36.019 35.0498 35.8533V4.41665C35.0498 4.14938 34.7267 4.01553 34.5377 4.20451L3.18576 35.5564C3.06861 35.6736 2.87866 35.6736 2.7615 35.5564L2.47873 35.2737C2.36158 35.1565 2.36158 34.9665 2.47873 34.8494L34.316 3.01213C34.505 2.82314 34.3711 2.5 34.1039 2.5H1.8C1.63431 2.5 1.5 2.36569 1.5 2.2V1.8C1.5 1.63431 1.63431 1.5 1.8 1.5H35.0975C35.2631 1.5 35.3975 1.63431 35.3975 1.8V1.95586Z" fill="currentColor" stroke="currentColor" stroke-width="3" /></svg></a>
+      </div>
+    </section>
+    <section class="project project--right" id="volvo-ex60" aria-labelledby="volvo-ex60-title"
+             data-theme style="--theme-bg: #cbbcb6; --theme-fg: #2a2b29; --theme-muted: #5f5753;">
+      <a class="project-media" href="#" tabindex="-1" aria-hidden="true">
+        <img src="assets/images/car-speaker.jpg" width="720" height="480" alt="Light grey car door with a Bowers &amp; Wilkins speaker grille" loading="lazy">
+      </a>
+      <div class="project-text">
+        <p class="project-index">04 / 05</p>
+        <h2 class="project-title" id="volvo-ex60-title">Volvo EX60</h2>
+        <p class="project-category">CMF / Texture</p>
+        <p class="project-summary">Short description of the project. One or two sentences about the question, the material and the result.</p>
+        <a class="project-link" href="#">View project <svg width="38" height="38" viewBox="0 0 38 38" fill="none" aria-hidden="true" focusable="false"><path d="M35.3975 1.95586C35.3975 2.12154 35.5318 2.25586 35.6975 2.25586H35.7498C35.9155 2.25586 36.0498 2.39017 36.0498 2.55586V35.8533C36.0498 36.019 35.9155 36.1533 35.7498 36.1533H35.3498C35.1841 36.1533 35.0498 36.019 35.0498 35.8533V4.41665C35.0498 4.14938 34.7267 4.01553 34.5377 4.20451L3.18576 35.5564C3.06861 35.6736 2.87866 35.6736 2.7615 35.5564L2.47873 35.2737C2.36158 35.1565 2.36158 34.9665 2.47873 34.8494L34.316 3.01213C34.505 2.82314 34.3711 2.5 34.1039 2.5H1.8C1.63431 2.5 1.5 2.36569 1.5 2.2V1.8C1.5 1.63431 1.63431 1.5 1.8 1.5H35.0975C35.2631 1.5 35.3975 1.63431 35.3975 1.8V1.95586Z" fill="currentColor" stroke="currentColor" stroke-width="3" /></svg></a>
+      </div>
+    </section>
+    <section class="project project--left" id="lomi" aria-labelledby="lomi-title"
+             data-theme style="--theme-bg: #d6e5e0; --theme-fg: #1d1d1b; --theme-muted: #4f6460;">
+      <a class="project-media" href="#" tabindex="-1" aria-hidden="true">
+        <img src="assets/images/lomi-web.jpg" width="615" height="770" alt="Lomi webshop design shown on a laptop and a phone" loading="lazy">
+      </a>
+      <div class="project-text">
+        <p class="project-index">05 / 05</p>
+        <h2 class="project-title" id="lomi-title">Lomi</h2>
+        <p class="project-category">UX/UI</p>
+        <p class="project-summary">Short description of the project. One or two sentences about the question, the material and the result.</p>
+        <a class="project-link" href="#">View project <svg width="38" height="38" viewBox="0 0 38 38" fill="none" aria-hidden="true" focusable="false"><path d="M35.3975 1.95586C35.3975 2.12154 35.5318 2.25586 35.6975 2.25586H35.7498C35.9155 2.25586 36.0498 2.39017 36.0498 2.55586V35.8533C36.0498 36.019 35.9155 36.1533 35.7498 36.1533H35.3498C35.1841 36.1533 35.0498 36.019 35.0498 35.8533V4.41665C35.0498 4.14938 34.7267 4.01553 34.5377 4.20451L3.18576 35.5564C3.06861 35.6736 2.87866 35.6736 2.7615 35.5564L2.47873 35.2737C2.36158 35.1565 2.36158 34.9665 2.47873 34.8494L34.316 3.01213C34.505 2.82314 34.3711 2.5 34.1039 2.5H1.8C1.63431 2.5 1.5 2.36569 1.5 2.2V1.8C1.5 1.63431 1.63431 1.5 1.8 1.5H35.0975C35.2631 1.5 35.3975 1.63431 35.3975 1.8V1.95586Z" fill="currentColor" stroke="currentColor" stroke-width="3" /></svg></a>
+      </div>
+    </section>
+
+    <!-- 3. Översikt: alla projekt -->
+    <section class="index" id="all-projects" aria-labelledby="index-title"
+             data-theme style="--theme-bg: #ffffff; --theme-fg: #000000; --theme-muted: #484848;">
+      <div class="index-head">
+        <h2 class="index-heading" id="index-title">All projects</h2>
+        <div class="index-filters" role="group" aria-label="Filter projects">
+          <button type="button" class="index-filter" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="index-filter" data-filter="digital" aria-pressed="false">Digital</button>
+          <button type="button" class="index-filter" data-filter="physical" aria-pressed="false">Physical</button>
+        </div>
+      </div>
+      <ul class="index-grid" role="list">
+        <li class="index-item" data-tags="physical">
+          <a class="index-card" href="#">
+            <div class="index-frame">
+              <img src="assets/images/car-light-wide.jpg" alt="Dark car dashboard with a softly lit, layered contour pattern" loading="lazy">
+            </div>
+            <span class="index-caption">
+              <span class="index-title">Volvo C40</span>
+              <span class="index-category">CMF / Deco</span>
+            </span>
+          </a>
+        </li>
+        <li class="index-item" data-tags="physical">
+          <a class="index-card" href="#">
+            <div class="index-frame">
+              <img src="assets/images/fjall-honeycomb.jpg" alt="Close-up of a soft grey textile with a raised, honeycomb-like pattern" loading="lazy">
+            </div>
+            <span class="index-caption">
+              <span class="index-title">Fjäll</span>
+              <span class="index-category">CMF / Textile design</span>
+            </span>
+          </a>
+        </li>
+        <li class="index-item" data-tags="digital physical">
+          <a class="index-card" href="#">
+            <div class="index-frame">
+              <img src="assets/images/spar-hero.jpg" alt="Runner in black reflective clothing climbing a rock at dusk" loading="lazy">
+            </div>
+            <span class="index-caption">
+              <span class="index-title">Spår</span>
+              <span class="index-category">Branding</span>
+            </span>
+          </a>
+        </li>
+        <li class="index-item" data-tags="physical">
+          <a class="index-card" href="#">
+            <div class="index-frame">
+              <img src="assets/images/car-speaker.jpg" alt="Light grey car door with a Bowers &amp; Wilkins speaker grille" loading="lazy">
+            </div>
+            <span class="index-caption">
+              <span class="index-title">Volvo EX60</span>
+              <span class="index-category">CMF / Texture</span>
+            </span>
+          </a>
+        </li>
+        <li class="index-item" data-tags="digital">
+          <a class="index-card" href="#">
+            <div class="index-frame">
+              <img src="assets/images/lomi-web.jpg" alt="Lomi webshop design shown on a laptop and a phone" loading="lazy">
+            </div>
+            <span class="index-caption">
+              <span class="index-title">Lomi</span>
+              <span class="index-category">UX/UI</span>
+            </span>
+          </a>
+        </li>
+        <li class="index-item" data-tags="digital">
+          <a class="index-card" href="#">
+            <div class="index-frame">
+              <img src="assets/images/houdini-web.jpg" alt="Website design shown on a laptop" loading="lazy">
+            </div>
+            <span class="index-caption">
+              <span class="index-title">Editorial</span>
+              <span class="index-category">Web design</span>
+            </span>
+          </a>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- Footer (från Desktop - 13, finns inte i START). Visas bara på startsidan och About-sidan.
+       Ikonerna är samma som i Figmas mobilmeny (Feather Icons, MIT). -->
+  <footer class="site-footer">
+    <p class="footer-name">Matilda Johansson</p>
+
+    <ul class="social-links" role="list">
+      <li>
+        <a class="social-link" href="https://www.instagram.com/w.o.m.j/" rel="me" aria-label="Instagram">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M7 2H17C19.7614 2 22 4.23858 22 7V17C22 19.7614 19.7614 22 17 22H7C4.23858 22 2 19.7614 2 17V7C2 4.23858 4.23858 2 7 2Z" />
+            <path d="M16.0002 11.37C16.1236 12.2022 15.9815 13.0522 15.594 13.799C15.2065 14.5458 14.5933 15.1514 13.8418 15.5297C13.0903 15.9079 12.2386 16.0396 11.408 15.9059C10.5773 15.7723 9.80996 15.3801 9.21503 14.7852C8.62011 14.1902 8.22793 13.4229 8.09426 12.5922C7.9606 11.7615 8.09226 10.9099 8.47052 10.1584C8.84878 9.40685 9.45438 8.79374 10.2012 8.40624C10.948 8.01874 11.7979 7.87658 12.6302 8C13.4791 8.12588 14.265 8.52146 14.8719 9.1283C15.4787 9.73515 15.8743 10.5211 16.0002 11.37Z" />
+            <path d="M17.5 6.5H17.51" />
+          </svg>
+        </a>
+      </li>
+      <li>
+        <a class="social-link" href="https://www.linkedin.com/in/matilda-johansson/" rel="me" aria-label="LinkedIn">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M16 8C17.5913 8 19.1174 8.63214 20.2426 9.75736C21.3679 10.8826 22 12.4087 22 14V21H18V14C18 13.4696 17.7893 12.9609 17.4142 12.5858C17.0391 12.2107 16.5304 12 16 12C15.4696 12 14.9609 12.2107 14.5858 12.5858C14.2107 12.9609 14 13.4696 14 14V21H10V14C10 12.4087 10.6321 10.8826 11.7574 9.75736C12.8826 8.63214 14.4087 8 16 8Z" />
+            <path d="M2 9H6V21H2V9Z" />
+            <path d="M6 4C6 5.10457 5.10457 6 4 6C2.89543 6 2 5.10457 2 4C2 2.89543 2.89543 2 4 2C5.10457 2 6 2.89543 6 4Z" />
+          </svg>
+        </a>
+      </li>
+    </ul>
+  </footer>
+
+</body>
+</html>

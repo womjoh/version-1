@@ -1,0 +1,465 @@
+/* ==========================================================================
+   Variant: pixlar och färg (testsida – variant.html)
+   Bygger på style.css (typsnitt, variabler, meny, mobilmeny, footer).
+   1. Fjällbild som blir till pixlar  2. Ett projekt per helsida med färgövergångar
+   3. Översikt med filter
+   ========================================================================== */
+
+
+/* --------------------------------------------------------------------------
+   Sidan
+   style.css staplar sektionerna med mellanrum. Här ligger de kant i kant,
+   eftersom varje sektion är en egen färgyta.
+   -------------------------------------------------------------------------- */
+
+body.variant,
+body.variant main {
+  display: block;
+}
+
+/* Färgen på sidan. Utan JavaScript har varje sektion sin egen bakgrund.
+   Med JavaScript (klassen has-color-scroll) tar body över färgen och tonar
+   mjukt mellan sektionerna – text och bakgrund byter färg i samma takt. */
+body.variant {
+  --page-bg: #0e0e0e;
+  --page-fg: #f2f2ef;
+  --page-muted: #b9b9b4;
+}
+
+/* Varje sektion har sina färger i --theme-bg, --theme-fg och --theme-muted (i HTML) */
+[data-theme] {
+  --bg: var(--theme-bg);
+  --fg: var(--theme-fg);
+  --muted: var(--theme-muted);
+  color: var(--fg);
+  background-color: var(--bg);
+}
+
+.has-color-scroll body.variant {
+  color: var(--page-fg);
+  background-color: var(--page-bg);
+  transition: background-color 0.9s ease, color 0.9s ease;
+}
+
+.has-color-scroll [data-theme] {
+  --fg: var(--page-fg);
+  --muted: var(--page-muted);
+  background-color: transparent;
+}
+
+.has-color-scroll .project,
+.has-color-scroll .index {
+  transition: color 0.9s ease;
+}
+
+
+/* --------------------------------------------------------------------------
+   Menyn ligger ovanpå hero-bilden (mörk text mot den ljusa himlen)
+   -------------------------------------------------------------------------- */
+
+.variant .site-header {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 3;
+}
+
+
+/* --------------------------------------------------------------------------
+   1. Fjällbild som blir till pixlar
+   Fotot ligger underst. Ovanpå ligger en canvas där variant.js ritar
+   pixelblock (bildens egna färger) där musen eller fingret rör sig.
+   Blocken löses upp till foto igen efter knappt två sekunder. När sidan laddas
+   börjar bilden i pixlar och klarnar. Utan JavaScript syns bara fotot.
+   -------------------------------------------------------------------------- */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 140px var(--page-inline) 56px;
+  overflow: hidden;
+  cursor: crosshair;
+}
+
+.hero-photo,
+.hero-pixels {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.hero-photo {
+  max-width: none;
+  object-fit: cover;
+  object-position: 50% 62%;     /* variant.js använder samma värden */
+}
+
+.hero-pixels {
+  z-index: -1;
+  image-rendering: pixelated;
+}
+
+/* Mörkare nertill så att texten går att läsa mot den gröna heden */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(to top, rgba(20, 24, 14, 0.55), transparent 42%);
+}
+
+.hero-text {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 900px;
+}
+
+.hero-name {
+  font-family: var(--font-label);
+  font-weight: 500;
+  font-size: var(--fs-link);
+  line-height: 1.25;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.hero-statement {
+  font-size: var(--fs-intro);
+  line-height: 1.15;
+  color: var(--fg);
+}
+
+.hero-scroll {
+  position: absolute;
+  right: var(--page-inline);
+  bottom: 56px;
+  font-family: var(--font-label);
+  font-size: var(--fs-link);
+  line-height: 1.25;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.hero-scroll::after {
+  content: " ↓";
+}
+
+.hero-scroll:hover {
+  color: var(--fg);
+}
+
+
+/* --------------------------------------------------------------------------
+   2. Ett projekt per helsida
+   12 kolumner. Bilden tar sju kolumner, texten fyra. Varannan sektion
+   är spegelvänd. Bildens höjd begränsas så att den alltid ryms på skärmen.
+   -------------------------------------------------------------------------- */
+
+.project {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+  column-gap: var(--grid-gap);
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 96px var(--page-inline);
+}
+
+/* Bilden ligger mot texten, så att stående bilder inte lämnar ett glapp */
+.project-media {
+  display: block;
+  grid-column: 1 / span 7;
+  grid-row: 1;
+  justify-self: end;
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+.project-media img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: min(78vh, 760px);
+  object-fit: cover;
+  scale: 1;
+  transition: scale 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.project-text {
+  grid-column: 9 / span 4;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.project--right .project-media {
+  grid-column: 6 / span 7;
+  justify-self: start;
+}
+
+.project--right .project-text {
+  grid-column: 1 / span 4;
+}
+
+.project-index,
+.project-category {
+  font-family: var(--font-label);
+  font-size: var(--fs-link);
+  line-height: 1.25;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.project-title {
+  margin-top: 24px;
+  font-size: var(--fs-heading);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.project-category {
+  margin-top: 4px;
+  font-weight: 500;
+}
+
+.project-summary {
+  max-width: 36ch;
+  margin-top: 40px;
+  font-size: var(--fs-body);
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 40px;
+  font-family: var(--font-label);
+  font-size: var(--fs-link);
+  line-height: 1.25;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: inherit;
+  text-decoration: none;
+}
+
+.project-link svg {
+  width: 20px;
+  height: 20px;
+  transition: translate 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) {
+  .project:has(.project-link:hover) .project-media img,
+  .project-media:hover img {
+    scale: 1.04;
+  }
+
+  .project-link:hover svg {
+    translate: 4px -4px;
+  }
+}
+
+
+/* --------------------------------------------------------------------------
+   3. Översikt: alla projekt
+   -------------------------------------------------------------------------- */
+
+.index {
+  padding: 120px var(--page-inline) 96px;
+}
+
+.index-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 40px;
+}
+
+.index-heading {
+  font-size: var(--fs-heading);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.index-filters {
+  display: flex;
+  gap: 8px;
+}
+
+.index-filter {
+  padding: 8px 14px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-family: var(--font-label);
+  font-size: 0.875rem;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: none;
+  cursor: pointer;
+}
+
+.index-filter[aria-pressed="true"] {
+  color: var(--bg);
+  border-color: var(--fg);
+  background-color: var(--fg);
+}
+
+.has-color-scroll .index-filter[aria-pressed="true"] {
+  color: var(--page-bg);
+}
+
+.index-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 48px var(--grid-gap);
+}
+
+.index-item[hidden] {
+  display: none;
+}
+
+.index-card {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.index-frame {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+.index-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  scale: 1;
+  transition: scale 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.index-caption {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 0;
+  font-family: var(--font-label);
+}
+
+.index-title {
+  font-size: var(--fs-caption-title);
+}
+
+.index-category {
+  font-size: var(--fs-caption-category);
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+@media (hover: hover) {
+  .index-card:hover .index-frame img {
+    scale: 1.05;
+  }
+}
+
+
+/* --------------------------------------------------------------------------
+   Minskad rörelse: inga övergångar och inga pixlar (variant.js)
+   -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .has-color-scroll body.variant,
+  .has-color-scroll .project,
+  .has-color-scroll .index,
+  .project-media img,
+  .index-frame img,
+  .project-link svg {
+    transition: none;
+  }
+}
+
+
+/* --------------------------------------------------------------------------
+   Mindre skärmar
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 1023px) {
+  .project,
+  .project--right {
+    grid-template-columns: 1fr;
+    row-gap: 32px;
+    min-height: 0;
+    padding-block: 80px;
+  }
+
+  .project .project-media,
+  .project--right .project-media,
+  .project .project-text,
+  .project--right .project-text {
+    grid-column: 1;
+    justify-self: start;
+  }
+
+  .project .project-text,
+  .project--right .project-text {
+    grid-row: 2;
+  }
+
+  .project-media img {
+    max-height: 70vh;
+  }
+
+  .index-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .hero {
+    padding: 96px var(--page-inline) 40px;
+  }
+
+  .hero-scroll {
+    display: none;
+  }
+
+  .project-title,
+  .index-heading {
+    margin-top: 16px;
+  }
+
+  .project-summary,
+  .project-link {
+    margin-top: 24px;
+  }
+
+  .index {
+    padding-top: 80px;
+  }
+
+  .index-grid {
+    gap: 32px 8px;
+  }
+}
